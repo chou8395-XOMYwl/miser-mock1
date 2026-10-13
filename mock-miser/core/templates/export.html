@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block title %}DMSII File Status{% endblock %}
+{% block content %}
+<h1>DMSII File Status</h1>
+<p style="color:var(--text-muted); margin-bottom:24px; font-size:13px;">
+  Output directory: <code>{{ output_dir }}</code>
+</p>
+
+<!-- Dataset files -->
+<h2 style="margin-bottom:12px;">Dataset Files</h2>
+<table style="margin-bottom:28px;">
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Dataset</th>
+      <th style="text-align:right;">Records</th>
+      <th style="text-align:right;">File Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in datasets %}
+    <tr>
+      <td><code>{{ d.filename }}</code></td>
+      <td>{{ d.label }}</td>
+      <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ d.count }}</td>
+      <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ "{:,}".format(d.size) }} B</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Live counts from Store (in-memory) -->
+<h2 style="margin-bottom:12px;">In-Memory Record Counts</h2>
+<div class="stats-grid" style="margin-bottom:28px;">
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.member_count }}</div>
+    <div class="stat-label">Members</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.share_count }}</div>
+    <div class="stat-label">Accounts</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.loan_count }}</div>
+    <div class="stat-label">Loans</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.transaction_count }}</div>
+    <div class="stat-label">Transactions</div>
+  </div>
+</div>
+
+<!-- Audit trail files -->
+<h2 style="margin-bottom:12px;">Audit Trail Files</h2>
+{% if audit_files %}
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th style="text-align:right;">Size</th>
+      <th style="text-align:right;">Blocks</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in audit_files %}
+    <tr>
+      <td><code>{{ a.filename }}</code></td>
+      <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ "{:,}".format(a.size) }} B</td>
+      <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ a.size // 5400 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No audit files yet — audit trail is written when records are created or modified.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,5 @@
+# Optional integrations for datastream scaffolds (not required by the default runtime).
+# Install only when wiring up the Kafka producer or Postgres sink adapters.
+#   pip install -r datastream/requirements-optional.txt
+kafka-python==2.0.2
+psycopg[binary]==3.2.2

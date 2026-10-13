@@ -1,0 +1,111 @@
+{
+  "format": "dmsii-record-layout",
+  "version": 1,
+  "dataset": "LOAN",
+  "source": "mock: core/app/dmsii/record.py",
+  "record_size": 192,
+  "record_type_field": null,
+  "structure_number": null,
+  "text_encoding": "cp037",
+  "fields": [
+    {
+      "name": "member_nbr",
+      "type": "NUMBER",
+      "offset": 28,
+      "size": 7,
+      "signed": true
+    },
+    {
+      "name": "acct_nbr",
+      "type": "NUMBER",
+      "offset": 36,
+      "size": 5,
+      "signed": true
+    },
+    {
+      "name": "loan_type",
+      "type": "ALPHA",
+      "offset": 42,
+      "size": 4
+    },
+    {
+      "name": "opening_dt",
+      "type": "BINARY",
+      "offset": 46,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "maturity_date",
+      "type": "BINARY",
+      "offset": 54,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "status",
+      "type": "ALPHA",
+      "offset": 62,
+      "size": 2
+    },
+    {
+      "name": "orig_amt",
+      "type": "NUMBER",
+      "offset": 64,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "cur_bal",
+      "type": "NUMBER",
+      "offset": 78,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "interest_rate",
+      "type": "NUMBER",
+      "offset": 92,
+      "size": 8,
+      "signed": true
+    },
+    {
+      "name": "pmt_amt",
+      "type": "NUMBER",
+      "offset": 100,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "pmt_freq",
+      "type": "ALPHA",
+      "offset": 114,
+      "size": 2
+    },
+    {
+      "name": "next_due_dt",
+      "type": "BINARY",
+      "offset": 116,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "days_past_due",
+      "type": "NUMBER",
+      "offset": 124,
+      "size": 4,
+      "signed": true
+    },
+    {
+      "name": "ytd_int",
+      "type": "NUMBER",
+      "offset": 128,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    }
+  ]
+}

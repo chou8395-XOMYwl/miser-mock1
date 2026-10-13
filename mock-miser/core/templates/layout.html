@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Core — {% block title %}Credit Union Core Simulator{% endblock %}</title>
+  <script src="/static/htmx.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-brand">
+      <span class="logo">Mock Core</span>
+      <span class="topnav-divider"></span>
+      <span class="topnav-subtitle">Credit Union Core Simulator</span>
+    </div>
+  </header>
+
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="console" id="console">
+    <div class="console-resize-handle" id="console-resize-handle"></div>
+    <div class="console-tabs">
+      <button class="console-tab active" data-tab="dmsii"        onclick="showConsoleTab('dmsii', this)">DMSII Stats</button>
+      <button class="console-tab"        data-tab="member"       onclick="showConsoleTab('member', this)">MEMBER</button>
+      <button class="console-tab"        data-tab="share"        onclick="showConsoleTab('share', this)">ACCOUNT</button>
+      <button class="console-tab"        data-tab="loan"         onclick="showConsoleTab('loan', this)">LOAN</button>
+      <button class="console-tab"        data-tab="transaction"  onclick="showConsoleTab('transaction', this)">TRANSACTION</button>
+      <button class="console-tab"        data-tab="audit"        onclick="showConsoleTab('audit', this)">AUDIT</button>
+      <button class="console-tab"        data-tab="events"       onclick="showConsoleTab('events', this)">EVENTS</button>
+      <button class="console-tab"        data-tab="visualizer"   onclick="showConsoleTab('visualizer', this)">VISUALIZER</button>
+    </div>
+    <div class="console-body">
+      <div id="console-panel-dmsii" class="console-panel"
+           hx-get="/console/dmsii"
+           hx-trigger="load, show, every 5s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-member" class="console-panel" style="display:none"
+           hx-get="/console/file/member"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-share" class="console-panel" style="display:none"
+           hx-get="/console/file/share"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-loan" class="console-panel" style="display:none"
+           hx-get="/console/file/loan"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-transaction" class="console-panel" style="display:none"
+           hx-get="/console/file/transaction"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-audit" class="console-panel" style="display:none"
+           hx-get="/console/file/audit"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML"></div>
+      <div id="console-panel-events" class="console-panel" style="display:none"
+           hx-get="/console/file/events"
+           hx-trigger="show, every 3s"
+           hx-swap="innerHTML">
+      </div>
+      <div id="console-panel-visualizer" class="console-panel" style="display:none;flex-direction:column;height:100%;" data-display="flex"
+           hx-get="/console/visualizer"
+           hx-trigger="show"
+           hx-swap="innerHTML">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showConsoleTab(id, btn) {
+      document.querySelectorAll('.console-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.console-tab').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('console-panel-' + id);
+      panel.style.display = panel.dataset.display || 'block';
+      btn.classList.add('active');
+      htmx.trigger(panel, 'show');
+      sessionStorage.setItem('consoleTab', id);
+    }
+
+    // Restore last active console tab across page navigations
+    const _savedTab = sessionStorage.getItem('consoleTab');
+    if (_savedTab) {
+      const _btn = document.querySelector(`.console-tab[data-tab="${_savedTab}"]`);
+      if (_btn) showConsoleTab(_savedTab, _btn);
+    }
+
+    // Resizable console panel
+    const _console = document.getElementById('console');
+    const _handle  = document.getElementById('console-resize-handle');
+
+    const _savedH = sessionStorage.getItem('consoleHeight');
+    if (_savedH) _console.style.height = _savedH;
+
+    let _dragStartY, _dragStartH;
+    _handle.addEventListener('mousedown', e => {
+      _dragStartY = e.clientY;
+      _dragStartH = _console.offsetHeight;
+      document.body.style.userSelect = 'none';
+      document.addEventListener('mousemove', _onConsoleDrag);
+      document.addEventListener('mouseup',   _stopConsoleDrag);
+      e.preventDefault();
+    });
+
+    function _onConsoleDrag(e) {
+      const delta = _dragStartY - e.clientY;  // drag up → larger
+      const newH  = Math.min(Math.max(_dragStartH + delta, 80), window.innerHeight * 0.85);
+      _console.style.height = newH + 'px';
+    }
+
+    function _stopConsoleDrag() {
+      document.removeEventListener('mousemove', _onConsoleDrag);
+      document.removeEventListener('mouseup',   _stopConsoleDrag);
+      document.body.style.userSelect = '';
+      sessionStorage.setItem('consoleHeight', _console.style.height);
+    }
+  </script>
+</body>
+</html>

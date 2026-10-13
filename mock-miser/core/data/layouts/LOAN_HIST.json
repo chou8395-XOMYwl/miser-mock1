@@ -1,0 +1,99 @@
+{
+  "format": "dmsii-record-layout",
+  "version": 1,
+  "dataset": "LOAN_HIST",
+  "source": "mock: core/app/dmsii/record.py",
+  "record_size": 252,
+  "record_type_field": null,
+  "structure_number": null,
+  "text_encoding": "cp037",
+  "fields": [
+    {
+      "name": "trans_seq",
+      "type": "NUMBER",
+      "offset": 28,
+      "size": 13,
+      "signed": true
+    },
+    {
+      "name": "member_nbr",
+      "type": "NUMBER",
+      "offset": 42,
+      "size": 7,
+      "signed": true
+    },
+    {
+      "name": "acct_nbr",
+      "type": "NUMBER",
+      "offset": 50,
+      "size": 5,
+      "signed": true
+    },
+    {
+      "name": "account_type",
+      "type": "ALPHA",
+      "offset": 56,
+      "size": 2
+    },
+    {
+      "name": "trn_code",
+      "type": "ALPHA",
+      "offset": 58,
+      "size": 4
+    },
+    {
+      "name": "trn_dt",
+      "type": "BINARY",
+      "offset": 62,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "trn_tm",
+      "type": "NUMBER",
+      "offset": 70,
+      "size": 7,
+      "signed": true
+    },
+    {
+      "name": "amt",
+      "type": "NUMBER",
+      "offset": 78,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "bal_after",
+      "type": "NUMBER",
+      "offset": 92,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "desc",
+      "type": "ALPHA",
+      "offset": 106,
+      "size": 60
+    },
+    {
+      "name": "tel_nbr",
+      "type": "ALPHA",
+      "offset": 166,
+      "size": 12
+    },
+    {
+      "name": "trace_nbr",
+      "type": "ALPHA",
+      "offset": 178,
+      "size": 30
+    },
+    {
+      "name": "rev_flag",
+      "type": "ALPHA",
+      "offset": 208,
+      "size": 2
+    }
+  ]
+}

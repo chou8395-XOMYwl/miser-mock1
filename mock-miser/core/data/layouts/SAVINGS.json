@@ -1,0 +1,105 @@
+{
+  "format": "dmsii-record-layout",
+  "version": 1,
+  "dataset": "SAVINGS",
+  "source": "mock: core/app/dmsii/record.py",
+  "record_size": 192,
+  "record_type_field": null,
+  "structure_number": null,
+  "text_encoding": "cp037",
+  "fields": [
+    {
+      "name": "member_nbr",
+      "type": "NUMBER",
+      "offset": 28,
+      "size": 7,
+      "signed": true
+    },
+    {
+      "name": "acct_nbr",
+      "type": "NUMBER",
+      "offset": 36,
+      "size": 5,
+      "signed": true
+    },
+    {
+      "name": "share_type",
+      "type": "ALPHA",
+      "offset": 42,
+      "size": 4
+    },
+    {
+      "name": "opening_dt",
+      "type": "BINARY",
+      "offset": 46,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "status",
+      "type": "ALPHA",
+      "offset": 54,
+      "size": 2
+    },
+    {
+      "name": "balance",
+      "type": "NUMBER",
+      "offset": 56,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "avail_balance",
+      "type": "NUMBER",
+      "offset": 70,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "interest_rate",
+      "type": "NUMBER",
+      "offset": 84,
+      "size": 8,
+      "signed": true
+    },
+    {
+      "name": "dividend_rate",
+      "type": "NUMBER",
+      "offset": 92,
+      "size": 8,
+      "signed": true
+    },
+    {
+      "name": "maturity_date",
+      "type": "BINARY",
+      "offset": 100,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "minimum_balance",
+      "type": "NUMBER",
+      "offset": 108,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "ytd_int",
+      "type": "NUMBER",
+      "offset": 122,
+      "size": 13,
+      "signed": true,
+      "scale": 2
+    },
+    {
+      "name": "dt_last_act",
+      "type": "BINARY",
+      "offset": 136,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    }
+  ]
+}

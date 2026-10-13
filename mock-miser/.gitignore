@@ -1,0 +1,27 @@
+# runtime data
+core/data/mock-miser.db
+core/data/output/
+core/data/generated/
+core/data/schemas/
+core/data/events.jsonl
+core/data/datastream_cursor.json
+core/data/datastream_published.log
+core/data/events_quarantine.jsonl
+core/data/stale_transactions.jsonl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# tooling caches
+.pytest_cache/
+.mypy_cache/
+dist/
+build/

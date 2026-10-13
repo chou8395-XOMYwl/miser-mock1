@@ -1,0 +1,3 @@
+# datastream service dependencies
+# (default runtime needs no third-party packages; it uses the shared/core code)
+# Optional integrations live in requirements-optional.txt

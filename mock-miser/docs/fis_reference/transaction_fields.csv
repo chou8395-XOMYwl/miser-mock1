@@ -1,0 +1,843 @@
+code,index,screen_label,db_fields,input_field,requirement,size,type,description,page
+AIM,,ACTION CODE,,ICF-ACTION (527),Required,1,AN,"System-filled with an action code of U, which indicates the existing information will be updated. You can change this field to E to exit to the Main Menu.",23901.htm
+AIM,,APPL CODE,x-APPL-CODE,ICF-APPL-CODE (523),Required,2,AN,Enter the application code (alpha or numeric) of the account.,23901.htm
+AIM,,ACCOUNT NUMBER,x-ACCT-NBR,ICF-ACCT-NBR (524),Required,12,N,Enter the appropriate account number.,23901.htm
+AIM,,ACCOUNT TITLE,ACCTI-TITLE,,System-filled,60,AN,,23901.htm
+AIM,,NAME,CFM-LINE,,System-filled,,,,23901.htm
+AIM,,ATM,CFK-ATM-ACCESS (1),ICF-AIM-ATM-ACCESS (5428),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,VRU,CFK-AUDIO-ACCESS (2),ICF-AIM-VRU-ACCESS (5429),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,DBC,CFK-DC-ACCESS (5),ICF-AIM-DBC-ACCESS (5430),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,HBK,CFK-HB-ACCESS (12),ICF-AIM-HBK-ACCESS (5431),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,CIB,CFK-CIB-ACCESS (3),ICF-AIM-CIB-ACCESS (5432),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,RIB,CFK-RIB-ACCESS (17),ICF-AIM-RIB-ACCESS (5433),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,CST,CFK-CUST-ACCESS (4),ICF-AIM-CST-ACCESS (5434),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,EOD,CFK-EOD-ACCESS (6),ICF-AIM-EOD-ACCESS (5435),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,PFL,CFK-PFL-ACCESS (14),ICF-AIM-PFL-ACCESS (5436),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,PRC,CFK-PRC-ACCESS (15),ICF-AIM-PRC-ACCESS (5437),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,LSB,CFK-LSB-ACCESS (13),ICF-AIM-LSB-ACCESS (5520),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,PRF,CFK-PRF-ACCESS (16),ICF-AIM-PRF-ACCESS (5527),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,CEN,CFK-CEN-ACCESS (21),ICF-AIM-CEN-ACCESS (6957),Dependent,1,AN,Entity Relationships users only. Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,RWD,CFK-RWD-ACCESS (54),,Dependent,1,AN,Relationship Rewards users only. Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,CMB,CFK-CMB-ACCESS (24),ICF-AIM-CMB-ACCESS (8183),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+AIM,,RMB,CFK-RMB-ACCESS (25),ICF-AIM-RMB-ACCESS (8184),Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is set to AIR (access indicator relationship).,23901.htm
+ANA,,NEXT TRAN,,,Required,3,AN,"Enter one of the following transaction codes to access another transaction. All applications can access these transactions. Comprehensive Flag Inquiry (CFG) Customer ID Maintenance (CID) Customer Mailing Address Maintenance (MAM) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) Customer Master Inquiry (CIQ) Customer Profile (CPR) Duplicates Resolver (DUP) IRS Correction (IRS) Main Menu (MM) Seasonal Address Maintenance (SEA) Fields Displayed The client's alternate, mail interest (depending on the payment method), residential, seasonal, and mailing name and/or address information and the date the information was last changed displays on the screen. Note: If the address belongs to the next of kin or a contact, an * prints after address line 1.",43676.htm
+ALU,,TRAN CODE,,,Dependent,,,"Required if you enter data in the SELECTED LINE field. Transaction code of the transaction you want to access. The transactions you can access depend on the application code you use. The application codes and the transactions available from each are listed below. All Applications All applications can access the following RCIF transactions: Alternate Name and/or Address Maintenance (ALT) (not valid for External Relationships) Account Profile (APR) Customer Detail Inquiry (CIQ) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) (for non-corporate customers) Customer Maintenance Part 2 (CM3) (for corporations) Customer Profile (CPR) External Relationship Inquiry (ERI) External Relationship Maintenance (ERM) Household Inquiry (HOU) Mail Interest Name and/or Address Maintenance (MI) (not valid for External Relationships) Relationship Maintenance (RLM) Seasonal Address Maintenance (SEA) SV, CD, and ND The savings, certificate, and checking (ND) applications can access these MISER transactions: Accrued Earnings Inquiry (AIN) Balance Inquiry (BAL) Hold Inquiry (HDI) History Inquiry (HIS)In addition, the Stop Payment Inquiry (SPI) can be accessed by the ND application. ML, MP, IL, IP, OL, OP, NL, and CL The ML, MP, IL, IP, OL, OP, NL, and CL applications can access these MISER transactions: Balance Inquiry (BAL) Credit Reporting Inquiry (CRI) Amount Due Inquiry (DUE) History Inquiry (HIS) Payoff Inquiry (POF) Note: You cannot enter reason codes cannot with a History Inquiry (HIS) transaction. The system always returns the last three transactions. MS The MS application can access the MISER Bonds/Coupons Redeemed Record Inquiry (BDQ) transaction.",23903.htm
+ALU,,SELECTED LINE,,,Dependent,2,N,"Required if you enter data in the TRAN CODE field. The line number that precedes the account you want to select. Accounts and corresponding information are listed on the lower portion of this screen. To list additional information (if it exists), leave this field blank.",23903.htm
+ALU,,SEARCHING AP:,,,System-filled,,,"Application code you entered on the Main Menu. If no application code was entered, this field will display the word ALL.",23903.htm
+ALU,,CUST:,,,System-filled,,,Client type code assigned to the name you entered on the Main Menu: P – Person,23903.htm
+ALU,,NAME:,,,System-filled,,,"Client name you entered on the Main Menu. Fields Displayed Line numbers are listed numerically on the left side of the screen. Use this list when making your selection for the SELECTED LINE field described above. The information that prints on each line is: Client name/address Tax ID number Account type Alphanumeric application code Account number Account balance Relationship code Names of related account holders Notes: The following codes might display to the right of the account type code:A – Related ATM card H – Health Savings Account (HSA) L – Related Lease Security If the word CONTINUED follows the last line of information, the clients information continues on the next page. If **PROMPT FOR MORE** follows the last line of information, additional records exist. Leave the SELECTED LINE field blank to display the additional records. The next screen that displays depends on the values you entered in the TRAN CODE and SELECTED LINE fields: If you did not enter values in these fields and additional information exists, the Account Number Lookup screen redisplays with additional information. If you did not enter values in the fields and no additional information exists, the Main Menu displays.",23903.htm
+APR,,TRANSACTION CODE,,,Optional,3,AN,"Use this field if you want to access another transaction. Enter the transaction code of the next transaction you want to access. The transactions that you can access depend on the application code you are using. The application codes and the transactions available from each are listed below. All Applications All applications (except the Custodial Master (CM) application) can access the following RCIF transactions: Loan Seller Name and/or Address Maintenance (LSM) Mail Interest Name and/or Address Maintenance (MI) Alternate Name and/or Address Maintenance (ALT) Customer Detail Inquiry (CIQ) Customer ID Maintenance (CID) Customer Mailing Address Maintenance (MAM) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) (non-corporate customers) Customer Maintenance Part 2 (CM3) (corporations) Customer Profile (CPR) Household Inquiry (HOU) IRS Correction (IRS) Loan Seller Name and/or Address Maintenance (LSM) Mail Interest Name and/or Address Maintenance (MI) Note/Tickler Menu (NPM) Relationship Maintenance (RLM) Special Name and/or Address Maintenance (SAL) Seasonal Address Maintenance (SEA) Account Names Inquiry (ANA) Comprehensive Flag Inquiry (CFG) Note: The transaction code prefills with ANA or CFG when additional names or accounts exist when you prompt for more information. SV, CD, and ND The savings, certificate, and checking (ND) applications can access these MISER transactions: Accrued Earnings Inquiry (AIN) Balance Inquiry (BAL) Hold Inquiry (HDI) History Inquiry (HIS) In addition, the ND application can access the MISER Stop Payment Inquiry (SPI) transaction. ML, MP, IL, IP, OL, OP, NL, and CL The ML, MP, IL, IP, OL, OP, NL, and CL applications can access these MISER transactions: Balance Inquiry (BAL) Credit Reporting Inquiry (CRI) Collateral Inquiry by Item (CTI) Date Inquiry (DT) Amount Due Inquiry (DUE) History Inquiry (HIS) Payoff Inquiry (POF) Note: You cannot enter a reason codes with a History Inquiry (HIS). The system always returns the last three transactions.",23904.htm
+APR,,SELECTED LINE,,,Optional,2,N,"Line number that precedes the client name that you want to select for additional review. The system lists client names on the lower portion of the screen. If you select the CIQ, CM1, or CPR transaction codes, you must enter a number in this field. Fields Displayed The client's name and address display near the upper left of the Account Profile screen. If another client is associated with the account, the related client's name is also displays. Note: A maximum of two additional client names can display on this screen.",23904.htm
+APR,,ACCOUNT,,,System-filled,,,Application code and account number. The following alpha characters might print to the right of the application code: @ – Linked line (commercial loans).,23904.htm
+APR,,DATE OPENED/DATE LAST FM,CFM-DT-OPENED or CAM-DT-LAST-FM,,System-filled,,,,23904.htm
+APR,,BALANCE/ / CUS-CD/DESC,AB-ACCT-BALANCE or CAM-CUS-CODE,,System-filled,,,,23904.htm
+APR,,AVAIL,,,System-filled,,,"Calculated available balance: For savings, certificate, and checking accounts, this amount is the current balance minus all hold amounts. For lines of credit, this amount is the remaining available credit. For commercial loan accounts, this amount is the remaining loan amount the financial institution committed to the borrower.",23904.htm
+APR,,STATUS,x-STATUS,,System-filled,,,"Account status: Available – Safe deposit box is available to be rented (SD-STATUS is set to 0). Active – x-STATUS is set to 1. Charged Off – Fully charged off (NL-STATUS is set to 6, NL-CHRG-OFF-AMT is greater than 0, NL-CHRG-OFF-DT is greater than 0, and NL-PR-BAL is set to 0). Closed Archive – Safe deposit box is closed and archived (SD-STATUS is set to 3 and SD-APPL-CODE is set to 47). Closed – Account is closed (S-STATUS, L-STATUS, LP-STATUS, or ND-STATUS is set to 3 or 4 and LYNE-STATUS, NL-STATUS, SD-STATUS is set to 3). Ready to Purge – Dealer record is ready to purge (DLR-STATUS is set to 9). Unavailable – Safe deposit box is unavailable (SD-STATUS is set to 6). Closed Restricted – Safe deposit box is closed and restricted (SD-STATUS is set to 2, 5, or 7). Deleted – Bond/coupons redeemed (BND-STATUS is set to 3). Dormant – Dormant account (S-STATUS or ND-STATUS is set to 2). Foreclosure – In foreclosure (L-STATUS or NL-STATUS is set to 2). Opening – Account is in opening status or setup is in process (L-STATUS or LP-STATUS is set to 5, NL-STATUS or LYNE-STATUS is set to 0, or ND-STATUS or S-STATUS is set to 0, 8, or 9). Partial Chrg Off – Partially charged off (NL-STATUS is set to 6 and NL-CHRG-OFF-AMT, NL-CHRG-OFF-DT, and NL-PR-BAL are greater than 0). Paid Off – Paid off (NL-STATUS is set to 4). Repossession – In repossession (L-STATUS is set to 7). Special Processing – Special processing (L-STATUS is set to 2 and L-DELQ-CAT-TYPE is set to 1–7 or LP-STATUS is set to 2).",23904.htm
+APR,,MTD NSF/DELQ. DAYS,,,System-filled,,,Calculated month-to-date insufficient funds (checking accounts) or the number of days delinquent on a payment (loan accounts).,23904.htm
+APR,,ACCT-TYPE,x-ACCT-TYPE or BND-TYPE,,System-filled,,,Code that indicates the account type or bond record type. The following characters might print to the right of the account type: C – Medicare Advantage MSA. D – 457 deferred compensation. E – 401(k). I – Traditional IRA or spousal IRA. K – Keogh/401(k). R – Roth IRA. S – SEP (savings accounts) or sold loans. U – Coverdell Education Savings Account (ESA). X – SIMPLE IRA. Y – SIMPLE 401(k). The title for the specific account type as defined in the account type parameters also prints.,23904.htm
+APR,,ACCT-TITLE,Associated account title.,,System-filled,,,Associated account title.,23904.htm
+APR,,ORIG. BR.,,,System-filled,,,Originating branch number and branch name where this account was established.,23904.htm
+APR,,LAST N/A CHANGE/ / DT LAST ADDR,,,System-filled,,,Date the name and/or address last changed.,23904.htm
+APR,,TX-SSN,,,System-filled,,,Client's social security number. This field displays if CFM-TAX-ID-TYPE is set to 0 (social security number certified) or 2 (social security number – noncertified).,23904.htm
+APR,,TX-APP,,,System-filled,,,Date that tax ID number was applied for. This field displays if CFM-TAX-ID-TYPE is set to 7 (tax ID number applied for).,23904.htm
+APR,,TX-EIN,,,System-filled,,,Employer Identification Number. This field displays if CFM-TAX-ID-TYPE is set to 1 (corporate tax number – certified) or 3 (corporate tax number – noncertified).,23904.htm
+APR,,TX-EXM,,,System-filled,,,This field is filled with nine zeros. This field displays if CFM-TAX-ID-TYPE is set to 8 (tax exempt – noncertified) or 9 (tax exempt – certified).,23904.htm
+APR,,TX-ID,CFM-TAX-ID-NBR (28),,System-filled,,,"This field is blank or filled with nine zeros. This field displays if CFM-TAX-ID-TYPE is set to 6 (no tax ID, no type, and no certification exists).",23904.htm
+APR,,TX-ITN,CFM-TAX-ID-TYPE (29),,System-filled,,,"This field displays if CFM-TAX-ID-TYPE is set to 4 (individual tax ID number (ITIN), certified) or 5 (individual tax ID number (ITIN), noncertified).",23904.htm
+APR,,MAIL CODE,x-MAIL-CODE,,System-filled,,,Code that indicates automatic mailing for the account: 0 – NO RSTR (no restrictions). 1 – NO MAIL (no mail). 2 – NO ADV (no advertising). 3 – HOLD (hold for pickup).,23904.htm
+APR,,ALT,x-ALT-NA-CODE,,System-filled,,,Code that indicates whether an alternate name/address exists for this account: Y – An alternate name/address exists for this account.,23904.htm
+APR,,MI,x-ALT-NA-CODE,,System-filled,,,Code that indicates whether a mail interest name/address exists for this account: Y – A mail interest name/address exists for this account.,23904.htm
+APR,,SPL,x-ALT-NA-CODE,,System-filled,,,Code that indicates whether a special saving or certificate (Keogh/IRA) exists for this account: Y – A special saving or certificate (Keogh/IRA) exists for this account.,23904.htm
+APR,,SEA,,,System-filled,,,Code that indicates whether the client has a seasonal address: Y – Client has a seasonal address.,23904.htm
+APR,,MA,CFM-MAIL-ADDR-IND (56),,System-filled,,,,23904.htm
+APR,,FLAGS,x-LOCK-FLAG; x-WARN-FLAG,x-OTHER-FLAG,System-filled,,,"Code that indicates whether lockout, warning, or other flags are set for this account: Y – A lockout, warning, or other flag is set for this account.",23904.htm
+APR,,AGENT/OFFICER,x-AGENT-OFFICER,,System-filled,,,Agent/officer assigned to this account.,23904.htm
+APR,,RELATED CUSTOMERS,,,System-filled,,,Related clients on the account and their relationship codes. The primary client always prints first. An * prints before the tax select client's name (CFK-TAXID-IND). The following might print to the right of the relationship code: E – Employee (CFM-EMPLOYEE-CD is greater than 0).,23904.htm
+APR,,RELATED ATM INFORMATION,,,System-filled,,,ATMMISERnet users only. Current status information for the ATM cards issued to this client. The transaction lists the following information for up to six cards (and returns a message if more than six cards are issued to this client). PAN number (EC-PAN (55)). Card expiration date (EC-EXPIRE-DATE (32)). Card type (EC-CARD-TYPE (7)). Card status indicator:L – Lost card indicator (EC-LOST-IND (37) is set to 1). S – Stolen card indicator (EC-STOLEN-IND (67) is set to 1). C – Canceled card indicator (EC-CANCEL-IND (5) is set to 1). M – Canceled because of misuse (EC-CANCEL-IND (5) is set to 2). D – Delinked. Card order indicator (EC-CRD-ORD-IND (9)). Card restriction indicator (EC-RESTRICTION (49)).,23904.htm
+CFP,1,,Application code,,Required,2,AN,Application code to see a profile on the chosen monetary account.,23905.htm
+CFP,2,,Account number,,Required,12,N,"Account number to see a profile on the chosen monetary account. Fields Displayed The reply format is fixed. Each field, length, and type (digit or character) are listed in the order in which they display. The reply for this transaction can be returned in one of two ways: If the client is not on the system or the wrong information has been entered for the CFC transaction, ERR000 CLIENT NOT FOUND displays If a correct match is made for this transaction, the reply is formatted as in the chart below Note: Some fields are arrays that occur multiple times. CFP — Account Profile Inquiry Reply",23905.htm
+TII,1,,ACCTI-ACCT-NBR,,Dependent,12,N,"For external relationship users, this index is only required when indexes 2 and 3 are blank.",23907.htm
+TII,2,,ER-SERV-NBR (32),IER-SERV-NBR (481),Dependent,3,N,"For external relationship users only, this index is required when index 1 is blank.",23907.htm
+TII,3,,ER-SERV-ACCT-NBR (31),IER-SERV-ACCT-NBR (503),Dependent,25,AN,"For external relationship users only, this index is required when index 1 is blank.",23907.htm
+TIM,1,,ACCTI-ACCT-NBR,,Dependent,12,N,"For external relationship users, this index is only required when indexes 4 and 5 are blank.",23908.htm
+TIM,2,,,,Required,1,AN,Enter an action code: A – Add account title. C – Change account title. D – Delete account title.,23908.htm
+TIM,3,,ACCTI-TITLE,,Dependent,60,AN,"Required if you enter A or C in index 2. Note: While this index is defined as 60 characters, if AP-NICKNAME-CTRL (681) is set to 1, the index is limited to 24 characters.",23908.htm
+TIM,4,,ER-SERV-NBR (32),IER-SERV-NBR (481),Dependent,3,N,"For external relationship users only, this index is required when index 1 is blank.",23908.htm
+TIM,5,,ER-SERV-ACCT-NBR (31),IER-SERV-ACCT-NBR (503),Dependent,25,AN,"For external relationship users only, this index is required when index 1 is blank.",23908.htm
+YEI,1,,IRS-APPL-CODE (2),IYET-APPL-CODE (8725),Required,2,N,,206351.htm
+YEI,2,,IRS-ACCT-NBR (3),IYET-ACCT-NBR (8726),Required,12,N,"If index 1 is set to 96, you must enter the beneficiary number in index 3 and the plan number in this index.",206351.htm
+YEI,3,,IYET-BENF-NBR (8744),,Dependent,2,N,"If index 1 is set to 96, you must enter the beneficiary number in this index and the plan number in index 2.",206351.htm
+YEI,4,,IRS-ASSUMP-CNT (11),IYET-ASSUMP-CNT (8750),Dependent,2,N,"If index 1 is set to 55, 56, 57, or 58, enter the corresponding assumption record sequence in this index.",206351.htm
+YEI,5,,IRS-OW-PK-IND (12),IYET-OW-PK-IND (8751),Dependent,2,N,"If index 1 is set to 80, 81, 82, or 83, indicate whether you are inquiring on owner or package records.",206351.htm
+YEM,1,,IYET-ACTION (8740),,Required,1,AN,Action code: A – Add U – Update D – Delete,206354.htm
+YEM,2,,IRS-APPL-CODE (2),IYET-APPL-CODE (8725),Required,2,N,,206354.htm
+YEM,3,,IRS-ACCT-NBR (3),IYET-ACCT-NBR (8726),Required,12,N,"If index 2 is set to 96, you must enter the plan number in this index and the beneficiary number in index 4.",206354.htm
+YEM,4,,IYET-BENF-NBR (8744),,Dependent,2,N,"If index 2 is set to 96, you must enter the beneficiary number in this index and the plan number in index 3.",206354.htm
+YEM,5,,IRS-ASSUMP-CNT (11),IYET-ASSUMP-CNT (8750),Dependent,2,N,"If index 2 is set to 55, 56, 57, or 58, enter the corresponding assumption record sequence in this index.",206354.htm
+YEM,6,,IRS-OW-PK-IND (12),IYET-OW-PK-IND (8751),Dependent,2,N,"If index 2 is set to 80, 81, 82, or 83, indicate whether you are inquiring on owner or package records.",206354.htm
+YEM,7,,IRS-TAX-ID-TYPE (9),IYET-TAX-ID-TYPE (8727),Required,2,N,,206354.htm
+YEM,8,,IRS-TAX-ID-NBR (8),IYET-TAX-ID-NBR (8728),Required,9,N,,206354.htm
+NC4,,ACTION,,ICF-ACTION (527),Required,1,AN,"Enter E to exit to the Main Menu, or leave this field blank to access one of the following transactions: Add New Customer to Account (Part 1) (NC1) Link Customer to Account (LK1) Duplicates Resolver (DUP) Note: If you leave this field blank, you must enter a name in the CUSTOMER NAME field. If you do not enter the name, the ERR000 NAME REQUIRED message displays.",23911.htm
+NC4,,APPL,x-APPL-CODE,ICF-APPL-CODE (523),System-filled,2,N,Application code of the account.,23911.htm
+NC4,,ACCOUNT,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),System-filled,12,N,"Client's account number. For regulated plan accounts, the plan number.",23911.htm
+NC4,,BENE#,B-NBR or SB-SP-BENF-NBR,ICF-BENEF-NBR (6527),System-filled,2,N,For regulated plan accounts with application code 96 (beneficiary) or 98 (successor beneficiary).,23911.htm
+NC4,,SB#,CFK-AUX-NBR (19),ICF-AUX-NBR (6528),System-filled,2,N,,23911.htm
+NC4,,NEXT CUSTOMER / TYPE,CFM-CUST-TYPE (5),ICF-NEXT-CUST-TYPE (581),Optional,1,AN,,23911.htm
+NC4,,CUSTOMER NAME,,ICF-NEXT-CUST-NAME (583),Required,40,AN,"Client's name or a portion of the client's last name. Do not use punctuation unless you enter a prefix or suffix. For example: Dr:Timothy John Row James Somers:Esq Rev:John Smith:Sr Note: If you enter a name in this field, you must leave the ACTION field blank. If you leave the ACTION field blank and do not enter a name, the ERR000 NAME REQUIRED message displays.",23911.htm
+NC4,,TAX ID NUMBER,CFM-TAX-ID-NBR (28),ICF-NEXT-CUST-TAX (584),Optional,9,N,,23911.htm
+NC4,,CIF NUMBER,CFM-ACCT-NBR,ICF-CIF-NBR (525),Optional,10,N,"The next screen to display depends on the values you entered in the ACTION field and the CUSTOMER NAME field. If you entered E in the ACTION field, the Main Menu displays. If you left the ACTION field blank and entered a name in the CUSTOMER NAME field, one of the following transactions displays:Link Customer to Account (LK1) – Displays when the client name matches one existing record. Duplicates Resolver (DUP) – Displays when the client name matches more than one existing record. Add New Customer to Account (Part 1) (NC1) – Displays when the client name does not match an existing record. This transaction is system-filled with the following information from the primary client's record:NAME (name entered in NC4) ADDRESS CUSTOMER TYPE TAX ID NUMBER (if entered in NC4) HOME PHONE NUMBER CENSUS LOC SMSA COUNTY BENE# SB# Note: If this is the first client added to the account, only data entered on the Main Menu will system-fill the Add New Customer to Account (Part 1) (NC1) transaction. When you transmit the NC1 transaction, the Add New Customer to Account (Part 2) (NC2) transaction displays. It will system-fill with the client name, as well as the address and home phone number for the first client added to the account, and the beneficiary number and successor beneficiary number, if any.",23911.htm
+NC3,1,,x-APPL-CODE,ICF-APPL-CODE (523),System-filled,,,Application code of the account.,23914.htm
+NC3,2,,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),System-filled,12,N,"Client's account number. For regulated plan accounts, this is the plan number.",23914.htm
+NC3,3,,,ICF-BENEF-NBR (6527),System-filled,2,N,"For regulated plan accounts with application code 96 (beneficiary) or 98 (successor beneficiary), this is the beneficiary number (B-NBR or SB-SP-BENF-NBR).",23914.htm
+NC3,4,,CFK-AUX-NBR (19),ICF-AUX-NBR (6528),System-filled,2,N,,23914.htm
+NC3,5,,CFM-SIC-CODE (24),ICF-SIC-CODE (576),Optional,6,N,,23914.htm
+NC3,6,,CFM-MISC-ID (15),ICF-MISC-ID (571),Optional,15,AN,,23914.htm
+NC3,7,,CFM-OPENING-RSN (37),ICF-OPENING-RSN (586),Optional,2,N,,23914.htm
+NC3,8,,CFM-CREDIT-RATING (38),ICF-CREDIT-RATING (587),Optional,5,AN,,23914.htm
+NC3,9,,CFM-CERT-TYPE (75),ICF-CERT-TYPE (906),Optional,2,N,,23914.htm
+NC3,10,,CFM-RES-CNTRY-ABR (84),ICF-RES-CNTRY-ABR (904),Optional,2,AN,,23914.htm
+NC3,11,,CFM-CERT-DT (36),ICF-CERT-DT (589),Optional,6,N,,23914.htm
+NC3,12,,CFM-CERT-PCT (73),ICF-CERT-PCT (905),Optional,4,N,,23914.htm
+NC3,13,,CFK-REL-CODE (50),ICF-REL-CODE (577),Optional,3,AN,,23914.htm
+NC3,14,,CFM-TAX-ID-TYPE (29),ICF-TAX-ID-IND (588),Optional,1,AN,,23914.htm
+NC3,15,,CFM-HOUSEHOLD-NBR (10),ICF-HOUSEHOLD-NBR (578),System-filled,10,N,,23914.htm
+NC3,16,,CFK-ATM-ACCESS (1),ICF-ATM-ACCESS (5402),Dependent,1,AN,,23914.htm
+NC3,17,,CFK-AUDIO-ACCESS (2),ICF-VRU-ACCESS (5403),Dependent,1,AN,,23914.htm
+NC3,18,,CFK-DC-ACCESS (5),ICF-DBC-ACCESS (5404),Dependent,1,AN,,23914.htm
+NC3,19,,CFK-HB-ACCESS (12),ICF-HBK-ACCESS (5405),Dependent,1,AN,,23914.htm
+NC3,20,,CFK-CIB-ACCESS (3),ICF-CIB-ACCESS (5406),Dependent,1,AN,,23914.htm
+NC3,21,,CFK-RIB-ACCESS (17),ICF-RIB-ACCESS (5407),Dependent,1,AN,,23914.htm
+NC3,22,,CFK-CUST-ACCESS (4),ICF-CST-ACCESS (5408),Dependent,1,AN,,23914.htm
+NC3,23,,CFK-EOD-ACCESS (6),ICF-EOD-ACCESS (5409),Dependent,1,AN,,23914.htm
+NC3,24,,CFK-PFL-ACCESS (14),ICF-PFL-ACCESS (5410),Dependent,1,AN,,23914.htm
+NC3,25,,CFK-PRC-ACCESS (15),ICF-PRC-ACCESS (5411),Dependent,1,AN,,23914.htm
+NC3,26,,CFK-LSB-ACCESS (13),ICF-LSB-ACCESS (5518),Dependent,1,AN,,23914.htm
+NC3,27,,CFK-PRF-ACCESS (16),ICF-PRF-ACCESS (5526),Dependent,1,AN,,23914.htm
+NC3,28,,CFK-CEN-ACCESS (21),ICF-CEN-ACCESS (6958),Dependent,1,AN,,23914.htm
+NC3,29,,CFK-RWD-ACCESS (54),ICF-RWD-ACCESS (7235),Dependent,1,AN,,23914.htm
+NC3,30–31,,NP-DATA (60),"ICF-COMMENT-1 (579), and ICF-COMMENT-2 (580)",Optional,64,AN,,23914.htm
+NC3,32,,CFM-NV-OPTION (70),ICF-INV-OPTION (6607),Required,1,N,,23914.htm
+NC3,33,,,ICF-NEXT-CUST-TYPE (581),Required,1,AN,"This index defaults to Y, which indicates you want to add another client to the account. If you do not want to add another client, change the value to N.",23914.htm
+NC3,34,,CFM-AFFILIATE-NBR (125),ICF-AFFILIATE-NBR (7290),Optional,12,AN,,23914.htm
+NC3,35,,CFM-HOME-PH-INTL (129),ICF-HOME-PH-INTL (7291),Optional,6,N,,23914.htm
+NC3,36,,CFM-BUS-PH-INTL (128),ICF-BUS-PH-INTL (7292),Optional,6,N,,23914.htm
+NC3,37,,CFM-CELL-PH-INTL (130),ICF-CELL-PH-INTL (7293),Optional,6,N,,23914.htm
+NC3,38,,CFM-CELL-PHONE (127),ICF-CELL-PHONE (7294),Optional,10,N,,23914.htm
+NC3,40,,CFM-CTR-EXMT-AMT (126),ICF-CTR-EXMT-AMT (7296),Optional,6,N,,23914.htm
+NC3,41,,CFM-CTR-EXMT-STRT (106),ICF-CTR-EXMT-STRT (7303),Optional,6,N,,23914.htm
+NC3,42,,CFM-CTR-EXMT-END (105),ICF-CTR-EXMT-END (7297),Optional,6,N,,23914.htm
+NC3,43,,CFM-CTR-EXEMPT-ST (104),ICF-CTR-EXEMPT-ST (7302),Optional,2,N,,23914.htm
+NC3,44,,CFM-INC-CNTRY-ABR (133),ICF-INC-CNTRY-ABR (7302),Optional,2,AN,,23914.htm
+NC3,45,,CFM-FAX-PH-INTL (134),ICF-FAX-PH-INTL (7321),Optional,6,N,,23914.htm
+NC3,46,,CFM-OCCUPATION (136),ICF-OCCUPATION (7437),Optional,28,AN,,23914.htm
+NC3,47,,CFK-CMB-ACCESS (24),ICF-CMB-ACCESS (7578),Dependent,1,AN,,23914.htm
+NC3,48,,CFK-RMB-ACCESS (25),ICF-RMB-ACCESS (7579),Dependent,1,AN,,23914.htm
+NC3,49,,CFM-CERT-LOB-CAT (156),ICF-CERT-LOB-CAT (8700),Dependent,2,N,,23914.htm
+NC0,1,,,ICF-ACTION (527),Required,1,AN,Select the action. Note: You can use this transaction to add a client with no accounts.,23916.htm
+NC0,2,,x-APPL-CODE,ICF-APPL-CODE (523),System-filled,2,N,Application code of the account.,23916.htm
+NC0,3,,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),System-filled,12,N,"Client's account number. For regulated plan accounts, the plan number.",23916.htm
+NC0,4,,B-NBR or SB-SP-BENF-NBR,ICF-BENEF-NBR (6527),System-filled,2,N,,23916.htm
+NC0,5,,CFK-AUX-NBR (19),ICF-AUX-NBR (6528),System-filled,2,N,,23916.htm
+NC0,6,,CFM-ACCT-NBR,ICF-CIF-NBR (525),System-filled,10,N,,23916.htm
+NC0,7,,CFM-NAME-PREFIX (59),ICF-TITLE (529),Optional,6,AN,,23916.htm
+NC0,8,,CFM-FIRST-NAME (60),ICF-FIRST-NAME (6964),Required,40,AN,,23916.htm
+NC0,9,,CFM-STATUS (27),ICF-STATUS-IND (591),Optional,1,AN,"Note: When this index is blank, the system sets CFM-STATUS to 8 (in process).",23916.htm
+NC0,10,,CFM-MIDDLE-NAME (61),ICF-MIDDLE-NAME (6965),Optional,40,AN,,23916.htm
+NC0,11,,CFM-LAST-NAME (62),ICF-LAST-NAME (6966),Optional,40,AN,,23916.htm
+NC0,12,,CFM-NAME-SUFFIX (63),ICF-SUFFIX (530),Optional,6,AN,,23916.htm
+NC0,13,,CFM-DISPLAY-NAME (118),ICF-DISPLAY-NAME (6967),System-filled,40,AN,,23916.htm
+NC0,14,,CFM-INFO-ATTN (107),ICF-INFO-ATTN (6985),Optional,40,AN,,23916.htm
+NC0,15,,CFM-ADDRESS-IND (67),ICF-ADDRESS-IND (592),Optional,1,AN,,23916.htm
+NC0,16,,CFM-ADDITION-ADDR (96),ICF-ADDITION-ADDR (6968),Optional,40,AN,,23916.htm
+NC0,17,,CFM-DELIVERY-ADDR (95),ICF-DELIVERY-ADDR (6969),Optional,40,AN,,23916.htm
+NC0,18,,CFM-CITY (64),ICF-CITY (6970),Dependent,28,AN,Required for domestic addresses.,23916.htm
+NC0,19,,CFM-STATE (65),ICF-STATE (6971),Dependent,2,AN,Required for domestic addresses.,23916.htm
+NC0,20,,CFM-ZIP-CODE (110),ICF-ZIP-CODE (6972),Dependent,10,AN,Required for domestic addresses.,23916.htm
+NC0,21,,CFM-COUNTRY (66),ICF-COUNTRY (6973),Dependent,25,AN,Required if the foreign indicator is set (CFM-FOREIGN-IND (114) is greater than 0).,23916.htm
+NC0,22,,CFM-FOREIGN-IND (114),ICF-FOREIGN-OVR (532),Dependent,1,AN,Required if the address is foreign.,23916.htm
+NC0,23,,CFM-CUST-TYPE (5),ICF-CUST-TYPE (533),Optional,1,AN,,23916.htm
+NC0,24,,CFM-TAX-ID-NBR (28),ICF-TAX-ID-NBR (535),Optional,9,N,Note: Leave this index blank if index 25 is set to A.,23916.htm
+NC0,25,,CFM-TAX-ID-TYPE (29),ICF-TAX-ID-TYPE (546),Optional,1,AN,"Note: If index 24 is blank, A is the only valid entry for this index.",23916.htm
+NC0,26,,,ICF-TAX-ID-STATUS (534),Optional,1,AN,"Code that indicates whether the CFM-TAX-ID-NBR is certified: Blank – No tax identification (ID) number and type, or no tax ID number and index 25 is set to A. C – Certified.",23916.htm
+NC0,27,,CFM-HOME-PHONE (9),ICF-HOME-PHONE (538),Optional,10,AN,,23916.htm
+NC0,28,,CFM-BUS-PHONE (2),ICF-BUS-PHONE (537),Optional,10,N,,23916.htm
+NC0,29,,CFM-BIRTH-DATE (1),ICF-BIRTH-DATE (536),Optional,8,N,,23916.htm
+NC0,30,,CFM-BUS-PHONE-EXT (49),ICF-BUS-PHONE-EXT (5400),Optional,6,N,,23916.htm
+NC0,31,,CFM-EMPLOYEE-CD (8),ICF-EMPLOYEE-CD (539),Optional,1,N,"Note: You cannot perform file maintenance on this field at the account level. However, maintenance to CFM-EMPLOYEE-CD updates the employee code field at the account level (for example, S-EMPLOYEE-CODE (19) for savings accounts) for accounts linked to this client. If more than one client exists for the account, the employee code at the account level is based on a user-defined hierarchy.",23916.htm
+NC0,32,,CFM-CRA-NBR (39),ICF-CRA-NBR (544),Optional,6,N,,23916.htm
+NC0,33,,CFM-CENSUS-TRACT (3),ICF-CENSUS-TRACT (541),Optional,7,N,,23916.htm
+NC0,34,,CFM-LOC-CODE (13),ICF-LOC-CODE (543),Optional,6,N,,23916.htm
+NC0,35,,CFM-SMSA-NBR (25),ICF-SMSA-NBR (540),Optional,5,N,,23916.htm
+NC0,36,,CFM-COUNTY-CODE (4),ICF-COUNTY-CODE (542),Optional,4,N,,23916.htm
+NC0,37,,CFM-ORIG-NBR (31),ICF-ORIG-BR (526),System-filled,3,N,"If index 1 is set to U, the remaining information you enter in this transaction updates the Customer Master (CFM-) record.",23916.htm
+NC0,38,,CFM-PRIVACY-IND (47),ICF-PRIVACY-IND (5354),Optional,1,AN,Note: This index was added to comply with the Gramm-Leach-Bliley (GLB) Privacy Act.,23916.htm
+NC0,39,,CFM-AFF-INFO-IND (50),ICF-AFF-INFO-IND (5385),Optional,1,N,,23916.htm
+NC0,40,,CFM-NOSOL-EMAIL (51),ICF-NOSOL-EMAIL (5386),Optional,1,N,,23916.htm
+NC0,41,,CFM-NOSOL-MAIL (52),ICF-NOSOL-MAIL (5387),Optional,1,N,,23916.htm
+NC0,42,,CFM- NOSOL-PHONE (53),ICF-NOSOL-PHONE (5388),Optional,1,N,,23916.htm
+NC0,43,,CFM- NOSOL-FAX (54),ICF-NOSOL-FAX (5389),Optional,1,N,,23916.htm
+NC0,44,,CFM-NAICS-CODE (83),ICF-NAICS-CODE (7295),Optional,1,N,,23916.htm
+NC0,45,,CFM-NOSOL-BUS (158),ICF-NOSOL-BUS (8718),Optional,1,N,,23916.htm
+NC0,46,,CFM-NOSOL-CELL (159),ICF-NOSOL-CELL (8719),Optional,1,N,,23916.htm
+NC0,47,,CFM-NOSOL-PAGER (160),ICF-NOSOL-PAGER (8720),Optional,1,N,,23916.htm
+NC2,1,,x-APPL-CODE,ICF-APPL-CODE (523),System-filled,2,N,Application code of the account.,23917.htm
+NC2,2,,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),System-filled,12,N,"Client's account number. For regulated plan accounts, this is the plan number.",23917.htm
+NC2,3,,,ICF-BENEF-NBR (6527),System-filled,2,N,"For regulated plan accounts with application code 96 (beneficiary) or 98 (successor beneficiary), this is the beneficiary number (B-NBR or SB-SP-BENF-NBR).",23917.htm
+NC2,4,,CFK-AUX-NBR (19),ICF-AUX-NBR (6528),System-filled,2,N,,23917.htm
+NC2,5,,CFM-OWN-RENT (18),ICF-OWN-RENT (567),Optional,1,AN,,23917.htm
+NC2,6,,CFM-OCCUP-CODE (17),ICF-OCCUP-CODE (575),Optional,3,N,,23917.htm
+NC2,7,,CFM-RACE (19),ICF-RACE (568),Optional,2,AN,,23917.htm
+NC2,8,,CFM-SEX (23),ICF-SEX (569),Optional,1,AN,,23917.htm
+NC2,9,,CFM-INCOME-LEVEL (11),ICF-INCOME-LEVEL (573),Optional,2,N,,23917.htm
+NC2,10,,CFM-EDUC-LEVEL (7),ICF-EDUC-LEVEL (572),Optional,2,N,,23917.htm
+NC2,11,,CFM-MARITAL-ST (14),ICF-MARITAL-ST (570),Optional,1,AN,,23917.htm
+NC2,12,,CFM-NBR-DEPEND (16),ICF-NBR-DEPEND (574),Optional,2,N,,23917.htm
+NC2,13,,CFM-LIFESTYLE-CD (12),ICF-LIFESTYLE-CD (585),Optional,5,N,,23917.htm
+NC2,14,,CFM-OPENING-RSN (37),ICF-OPENING-RSN (586),Optional,2,N,,23917.htm
+NC2,15,,CFM-CREDIT-RATING (38),ICF-CREDIT-RATING (587),Optional,5,N,,23917.htm
+NC2,16,,CFM-CERT-TYPE (75),ICF-CERT-TYPE (906),Optional,2,N,,23917.htm
+NC2,17,,CFM-RES-CNTRY-ABR (84),ICF-RES-CNTRY-ABR (904),Optional,2,AN,,23917.htm
+NC2,18,,CFM-CERT-DT (36),ICF-CERT-DT (589),Optional,6,N,,23917.htm
+NC2,19,,CFM-CERT-PCT (73),ICF-CERT-PCT (905),Optional,4,N,,23917.htm
+NC2,20,,CFM-MISC-ID (15),ICF-MISC-ID (571),Optional,15,AN,,23917.htm
+NC2,21,,CFK-REL-CODE (50),ICF-REL-CODE (577),Required,3,N,,23917.htm
+NC2,22,,CFM-TAX-ID-TYPE (29),ICF-TAX-ID-IND (588),Optional,1,AN,,23917.htm
+NC2,23,,CFM-HOUSEHOLD-NBR (10),ICF-HOUSEHOLD-NBR (578),System-filled,10,N,,23917.htm
+NC2,24,,CFK-ATM-ACCESS (1),ICF-ATM-ACCESS (5402),Dependent,1,AN,,23917.htm
+NC2,25,,CFK-AUDIO-ACCESS (2),ICF-VRU-ACCESS (5403),Dependent,1,AN,,23917.htm
+NC2,26,,CFK-DC-ACCESS (5),ICF-DBC-ACCESS (5404),Dependent,1,AN,,23917.htm
+NC2,27,,CFK-HB-ACCESS (12),ICF-HBK-ACCESS (5405),Dependent,1,AN,,23917.htm
+NC2,28,,CFK-CIB-ACCESS (3),ICF-CIB-ACCESS (5406),Dependent,1,AN,,23917.htm
+NC2,29,,CFK-RIB-ACCESS (17),ICF-RIB-ACCESS (5407),Dependent,1,AN,,23917.htm
+NC2,30,,CFK-CUST-ACCESS (4),ICF-CST-ACCESS (5408),Dependent,1,AN,,23917.htm
+NC2,31,,CFK-EOD-ACCESS (6),ICF-EOD-ACCESS (5409),Dependent,1,AN,,23917.htm
+NC2,32,,CFK-PFL-ACCESS (14),ICF-PFL-ACCESS (5410),Dependent,1,AN,,23917.htm
+NC2,33,,CFK-PRC-ACCESS (15),ICF-PRC-ACCESS (5411),Dependent,1,AN,,23917.htm
+NC2,34,,CFK-LSB-ACCESS (13),ICF-LSB-ACCESS (5518),Dependent,1,AN,,23917.htm
+NC2,35,,CFK-PRF-ACCESS (16),ICF-PRF-ACCESS (5526),Dependent,1,AN,,23917.htm
+NC2,36,,CFK-CEN-ACCESS (21),ICF-CEN-ACCESS (6958),Dependent,1,AN,,23917.htm
+NC2,37,,CFK-RWD-ACCESS (54),ICF-RWD-ACCESS (7235),Dependent,1,AN,,23917.htm
+NC2,38–39,,NP-DATA (60),"ICF-COMMENTS-1 (579), and ICF-COMMENTS-2 (580)",Optional,32,AN,,23917.htm
+NC2,40,,CFM-NV-OPTION (70),ICF-INV-OPTION (6607),Optional,1,N,,23917.htm
+NC2,41,,,ICF-NEXT-CUST-TYPE (581),Required,1,AN,"This index defaults to Y, which indicates you want to add another client to the account. If you do not want to add another client, change the value to N.",23917.htm
+NC2,42,,CFM-AFFILIATE-NBR (125),ICF-AFFILIATE-NBR (7290),Optional,12,AN,,23917.htm
+NC2,43,,CFM-HOME-PH-INTL (129),ICF-HOME-PH-INTL (7291),Optional,6,N,,23917.htm
+NC2,44,,CFM-BUS-PH-INTL (128),ICF-BUS-PH-INTL (7292),Optional,6,N,,23917.htm
+NC2,45,,CFM-CELL-PH-INTL (130),ICF-CELL-PH-INTL (7293),Optional,6,N,,23917.htm
+NC2,46,,CFM-CELL-PHONE (127),ICF-CELL-PHONE (7294),Optional,10,N,,23917.htm
+NC2,47,,CFM-INC-CNTRY-ABR (133),ICF-ORG-CNTRY-ABR (7309),Optional,2,AN,,23917.htm
+NC2,48,,CFM-FAX-PH-INTL (134),ICF-FAX-PH-INTL (7321),Optional,6,N,,23917.htm
+NC2,49,,CFM-OCCUPATION (136),ICF-OCCUPATION (7437),Optional,28,AN,,23917.htm
+NC2,50,,CFK-CMB-ACCESS (24),ICF-CMB-ACCESS (7578),Dependent,1,AN,,23917.htm
+NC2,51,,CFK-RMB-ACCESS (25),ICF-RMB-ACCESS (7579),Dependent,1,AN,,23917.htm
+NC2,52,,CFM-ITIN-EXPIR-DT (145),ICF-ITIN-EXPIR-DT (8072),Dependent,6,N,,23917.htm
+NC2,53,,CFM-CERT-LOB-CAT (156),ICF-CERT-LOB-CAT (8700),Dependent,2,N,,23917.htm
+NC1,1,,,ICF-ACTION (527),Required,1,AN,Select the action.,23919.htm
+NC1,2,,x-APPL-CODE,ICF-APPL-CODE (523),System-filled,2,N,Application code of the account.,23919.htm
+NC1,3,,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),System-filled,12,N,"Client's account number. For regulated plan accounts, the plan number.",23919.htm
+NC1,4,,B-NBR or SB-SP-BENF-NBR,ICF-BENEF-NBR (6527),System-filled,2,N,,23919.htm
+NC1,5,,CFK-AUX-NBR (19),ICF-AUX-NBR (6528),System-filled,2,N,"For regulated plan accounts with application code 98 (successor beneficiary), successor beneficiary number (SB-NBR).",23919.htm
+NC1,6,,CFM-NAME-PREFIX (59),ICF-TITLE (529),Optional,6,AN,,23919.htm
+NC1,7,,CFM-FIRST-NAME (60),ICF-FIRST-NAME (6964),Required,40,AN,,23919.htm
+NC1,8,,CFM-STATUS (27),ICF-STATUS-IND (591),Optional,1,AN,"Note: When this index is blank, the system sets CFM-STATUS to 8 (in process).",23919.htm
+NC1,9,,CFM-MIDDLE-NAME (61),ICF-MIDDLE-NAME (6965),Optional,40,AN,,23919.htm
+NC1,10,,CFM-LAST-NAME (62),ICF-LAST-NAME (6966),Optional,40,AN,,23919.htm
+NC1,11,,CFM-NAME-SUFFIX (63),ICF-SUFFIX (530),Optional,6,AN,,23919.htm
+NC1,12,,CFM-DISPLAY-NAME (118),ICF-DISPLAY-NAME (6967),System-filled,40,AN,,23919.htm
+NC1,13,,CFM-INFO-ATTN (107),ICF-INFO-ATTN (6985),Optional,40,AN,,23919.htm
+NC1,14,,CFM-ADDRESS-IND (67),ICF-ADDRESS-IND (592),Optional,1,AN,,23919.htm
+NC1,15,,CFM-ADDITION-ADDR (96),ICF-ADDITION-ADDR (6968),Optional,40,AN,,23919.htm
+NC1,16,,CFM-DELIVERY-ADDR (95),ICF-DELIVERY-ADDR (6969),Optional,40,AN,,23919.htm
+NC1,17,,CFM-CITY (64),ICF-CITY (6970),Dependent,28,AN,Required for domestic addresses.,23919.htm
+NC1,18,,CFM-STATE (65),ICF-STATE (6971),Dependent,2,AN,Required for domestic addresses.,23919.htm
+NC1,19,,CFM-ZIP-CODE (110),ICF-ZIP-CODE (6972),Dependent,10,AN,Required for domestic addresses.,23919.htm
+NC1,20,,CFM-COUNTRY (66),ICF-COUNTRY (6973),Dependent,25,AN,Required if the foreign indicator is set (CFM-FOREIGN-IND (114) is greater than 0).,23919.htm
+NC1,21,,CFM-FOREIGN-IND (114),ICF-FOREIGN-OVR (532),Dependent,1,AN,Required if the address is foreign.,23919.htm
+NC1,22,,CFM-CUST-TYPE (5),ICF-CUST-TYPE (533),Optional,1,AN,,23919.htm
+NC1,23,,CFM-TAX-ID-NBR (28),ICF-TAX-ID-NBR (535),Optional,9,N,Note: Leave this index blank if index 25 is set to A (applied for).,23919.htm
+NC1,24,,CFM-TAX-ID-TYPE (29),ICF-TAX-ID-TYPE (546),Optional,1,AN,"Note: Leave this index blank if index 24 is blank, unless this index is set to A (applied for).",23919.htm
+NC1,25,,,ICF-TAX-ID-STATUS (534),Optional,1,AN,"Code that indicates whether the CFM-TAX-ID-NBR is certified: Blank – No tax ID number and type, or no tax ID number and type equals A (applied for). C – Certified.",23919.htm
+NC1,26,,CFM-HOME-PHONE (9),ICF-HOME-PHONE (538),Optional,10,AN,,23919.htm
+NC1,27,,CFM-BUS-PHONE (2),ICF-BUS-PHONE (537),Optional,10,N,,23919.htm
+NC1,28,,CFM-BIRTH-DATE (1),ICF-BIRTH-DATE (536),Optional,8,N,,23919.htm
+NC1,29,,CFM-BUS-PHONE-EXT (49),ICF-BUS-PHONE-EXT (5400),Optional,6,N,,23919.htm
+NC1,30,,CFM-EMPLOYEE-CD (8),ICF-EMPLOYEE-CD (539),Optional,1,N,"Note: You cannot perform file maintenance on this field at the account level. However, maintenance to CFM-EMPLOYEE-CD updates the employee code field at the account level (for example, S-EMPLOYEE-CODE (19) for savings accounts) for accounts linked to this client. If more than one client exists for the account, the employee code at the account level is based on a user-defined hierarchy.",23919.htm
+NC1,31,,CFM-CRA-NBR (39),ICF-CRA-NBR (544),Optional,6,N,,23919.htm
+NC1,32,,CFM-CENSUS-TRACT (3),ICF-CENSUS-TRACT (541),Optional,7,N,,23919.htm
+NC1,33,,CFM-LOC-CODE (13),ICF-LOC-CODE (543),Optional,6,N,,23919.htm
+NC1,34,,CFM-SMSA-NBR (25),ICF-SMSA-NBR (540),Optional,5,N,,23919.htm
+NC1,35,,CFM-COUNTY-CODE (4),ICF-COUNTY-CODE (542),Optional,4,N,,23919.htm
+NC1,36,,CFM-ORIG-NBR (31),ICF-ORIG-BR (526),System-filled,3,N,"Note: You can change this Customer Master (CFM-) record origination branch; it will not affect the origination branch for the account. If index 1 is set to U, the remaining information you enter in this transaction updates the Customer Master (CFM-) record.",23919.htm
+NC1,37,,CFM-PRIVACY-IND (47),ICF-PRIVACY-IND (5354),Optional,1,AN,Note: This index was added to comply with the Gramm-Leach-Bliley (GLB) Privacy Act.,23919.htm
+NC1,38,,CFM-AFF-INFO-IND (50),ICF-AFF-INFO-IND (5385),Optional,1,N,,23919.htm
+NC1,39,,CFM-NOSOL-EMAIL (51),ICF-NOSOL-EMAIL (5386),Optional,1,N,,23919.htm
+NC1,40,,CFM-NOSOL-MAIL (52),ICF-NOSOL-MAIL (5387),Optional,1,N,,23919.htm
+NC1,41,,CFM- NOSOL-PHONE (53),ICF-NOSOL-PHONE (5388),Optional,1,N,,23919.htm
+NC1,42,,CFM- NOSOL-FAX (54),ICF-NOSOL-FAX (5389),Optional,1,N,,23919.htm
+NC1,43,,CFM-NOSOL-BUS (158),ICF-NOSOL-BUS (8718),Optional,1,N,,23919.htm
+NC1,44,,CFM-NOSOL-CELL (159),ICF-NOSOL-CELL (8719),Optional,1,N,,23919.htm
+NC1,45,,CFM-NOSOL-PAGER (160),ICF-NOSOL-PAGER (8720),Optional,1,N,,23919.htm
+NC1,46,,CFM-NAICS-CODE (83),ICF-NAICS-CODE (7295),Optional,6,N,,23919.htm
+AFL,1,,CFM-ACCT-NBR,ICF-AFL-ACCT-NBR (5871),Required,10,N,,23921.htm
+AFL,2,,Record type,ICF-AFL-REC-TYPE (5872),Required,1,AN,Enter the value for the record you want to access: C – Customer Master (CFM-) I – Customer Identification (CFMID-),23921.htm
+AFL,3,,Field number,ICF-AFL-FLD-NBR (5873),Required,3,N,Number of the database field you want to change.,23921.htm
+AFL,4,,Old value,ICF-AFL-OLD-VALUE (5874),Dependent,50,AN,Enter the value currently stored in the field. Note: This index is not required if the reason code equals 1.,23921.htm
+AFL,5,,New value,ICF-AFL-NEW-VALUE (5875),Optional,50,AN,Enter the new value to store in the field.,23921.htm
+ALT,,ACTION,,,Required,1,AN,"System-filled with an action code of U, which indicates that the transaction updates the existing information. You can change this field to the following values: D – Delete existing information. E – Exit to the Main Menu. Note: You cannot change the the application code and account number you entered on the Main Menu display.",23922.htm
+ALT,,LINE CD,CFM-LINE-CD{1-5} (79),,Required,1,AN,"Note: If you enter I or A, you must also enter the complete delivery address, city, state, ZIP code (for domestic addresses) and the country (for foreign addresses).",23922.htm
+ALT,,NAME AND/OR ADDRESS,,,Required,40,AN,"Correct name and/or address. Punctuation is not required. Note: The system edits for proper two-digit alpha state codes and appropriate ZIP code information. For example, if you enter FLA for Florida, the system displays an error message because it requires two-digit state codes. In addition, the system will prompt you if the ZIP code is incorrect for the state. You can only enter five lines of data. If the address is foreign, the country name must be on the last line by itself.",23922.htm
+ALT,,BENE#,Beneficiary number,,System-filled,2,N,Beneficiary number. The residential/business name and address are listed on the lower left of the screen.,23922.htm
+ALT,,DELIVERY,CFM-DELIVERY-ADDR (95),,Optional,40,AN,,23922.htm
+ALT,,CITY,CFM-CITY (64),,Optional,28,AN,,23922.htm
+ALT,,STATE,CFM-STATE (65),,Optional,2,AN,,23922.htm
+ALT,,ZIP,CFM-ZIP-CODE (110),,Optional,10,AN,,23922.htm
+ALT,,COUNTRY,CFM-COUNTRY (66),,Dependent,25,AN,Required if the address is in a foreign country.,23922.htm
+ALT,,FOREIGN OVERRIDE,,,Dependent,1,AN,"Required if the address is in a foreign country. If the address is foreign, enter F in the field. If the address is American, leave this field blank.",23922.htm
+ALT,,LETTER OVERRIDE,,,Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the field.",23922.htm
+ALT,,DATE LAST ADDR,CFM-DT-LAST-ADDR (58),,System-filled,6,N,,23922.htm
+ALT,,DATE LAST FM,CFM-DT-LAST-FM (35),,System-filled,6,N,,23922.htm
+ATI,2,,AT-APPL-CODE,IM-AT-APPL-CODE (7276),Required,2,N,,76811.htm
+ATI,3,,AT-ACCT-NBR,IM-AT-ACCT-NBR (7277),Required,12,N,,76811.htm
+AAT,1,,Action code,IM-ACTION (1288),Required,1,AN,Enter one of the following codes: D – Delete record. U – Update existing information.,76813.htm
+AAT,2,,AT-APPL-CODE,IM-AT-APPL-CODE (7276),Required,2,N,,76813.htm
+AAT,3,,AT-ACCT-NBR,IM-AT-ACCT-NBR (7277),Required,12,N,,76813.htm
+AAT,4,,AT-DEP-CNT (3),IM-AT-DEP-CNT (7278),Optional,5,N,,76813.htm
+AAT,5,,AT-DEP-CASH (2),IM-AT-DEP-CASH (7279),Optional,"8,0",N,,76813.htm
+AAT,6,,AT-DEP-AMT (1),IM-AT-DEP-AMT (7280),Optional,"8,0",N,,76813.htm
+AAT,7,,AT-WD-CNT (6),IM-AT-WD-CNT (7281),Optional,5,N,,76813.htm
+AAT,8,,AT-WD-CASH (5),IM-AT-WD-CASH (7282),Optional,"8,0",N,,76813.htm
+AAT,9,,AT-WD-AMT (4),IM-AT-WD-AMT (7283),Optional,"8,0",N,,76813.htm
+AAT,10,,AT-WIRE-CR-AMT-MO (7),IM-AT-WIRE-CR-AMT-MO (7284),Optional,"10,0",N,,76813.htm
+AAT,11,,AT-WIRE-DB-AMT-MO (8),IM-AT-WIRE-DB-AMT-MO (7285),Optional,"10,0",N,,76813.htm
+TIM,1,,ACCTI-APPL-CODE,ICFTI-APPL-CODE (8745),Required,2,N,Set this index to 30.,208547.htm
+TIM,2,,ACCTI-ACCT-NBR,ICFTI-ACCT-NBR (8746),Required,12,AN,"For this transaction, use this index to enter the CIF number of the entity.",208547.htm
+TIM,3,,ACCTI-CFM,ICFTI-CFM-NBR (8747),Required,12,AN,,208547.htm
+TIM,4,,ACCTI-TITLE,ICFTI-TITLE (8748),Dependent,40,AN,"For this transaction, use this index to enter the title of the beneficial owner.",208547.htm
+TIM,5,,ICFTI-ACTION (8749),,Required,1,AN,Action you want to occur when you perform the transaction: D – Delete a beneficial owner title. U – Change a beneficial owner title or add a new beneficial owner title.,208547.htm
+CTM,1,,,,Dependent,3,AN,Required for inquiry only. Enter the CFM Trailer Maintenance (CTM) transaction code for the transaction that displays when you transmit: AFL – Alpha Field Change BSV – Customer Services/Product Maintenance CCM – Customer Code Maintenance CID – Customer ID Maintenance CIQ – Customer Detail Inquiry CM1 – Customer Maintenance (Part 1) CM2 – Customer (Personal) Maintenance (Part 2) CM3 – Customer (Corporate) Maintenance (Part 2) CPR – Customer Profile CRP – Customer-to-Customer Relationship Profile FL – Field Change HOU – Household Inquiry MAM – Customer Mailing Address Maintenance MRK – Mark Suspect Customer SEA – Seasonal Address Maintenance,23940.htm
+CTM,2,,,ICF-ACTION (527),Required,1,AN,Enter one of these codes: U – Update existing information.,23940.htm
+CTM,3,,,ICF-NAME (5028),System-filled,,,Client's name.,23940.htm
+CTM,4,,CFMTR-ACCT-NBR,ICF-CIF-NBR (5028),System-filled,10,N,,23940.htm
+CTM,5,,CFMTR-USER-ID (22),ICF-USER-ID (5104) /,Optional,20,AN,,23940.htm
+CTM,6,,CFMTR-MAIDEN-NAME (12),ICF-MAIDEN NAME (5104),Optional,15,AN,,23940.htm
+CTM,7,,CFMTR-FAX-NBR (9),ICF-FAX-NBR (5102),Optional,10,N,,23940.htm
+CTM,8,,CFMTR-PAGER-NB (14),ICF-PAGE-NBR (5348),Optional,10,N,,23940.htm
+CTM,9,,CFMTR-PAGER-PIN (15),ICF-PAGER-PIN (5108),Optional,8,N,,23940.htm
+CTM,10,,CFMTR-ANNUAL-INC (1),ICF-ANNUAL-INC (5349),Optional,"7,0",N,,23940.htm
+CTM,11,,CFMTR-LANGUAGE (11),ICF-LANGUAGE (5106),Optional,2,AN,,23940.htm
+CTM,12,,CFMTR-INST-TYPE (24),ICF-INST-TYPE (6239),Optional,2,N,,23940.htm
+CTM,13,,CFMTR-SINGLE-ASSET (25),ICF-SINGLE-ASSET (6240),Optional,1,N,,23940.htm
+CTM,14,,CFMTR-CB-BK-STAT (28),ICF-CB-BK-STAT (6526),Optional,2,AN,,23940.htm
+CTM,15–17,,CFMTR-CREDT-SCORE{1-3} (34-36),ICF-CREDIT-SCORE{1-3} (6612-6614),Optional,4,N,,23940.htm
+CTM,18–20,,CFMTR-CREDT-TYPE{1-3} (38-40),ICF-CREDIT-TYPE{1-3} (6615-1167),Optional,2,N,,23940.htm
+CTM,21,,CFMTR-DEBT-TO-INC (41),ICF-DEBT-TO-INC (6608),Optional,"3,3",N,,23940.htm
+CTM,22,,CFMTR-HOUS-TO-INC (42),ICF-HOUS-TO-INC (6609),Optional,"3,3",N,,23940.htm
+CTM,23,,CFMTR-SELF-EMP-CD (43),CIF-SELF-EMP-CD (6610),Optional,1,N,,23940.htm
+CTM,24,,CFMTR-BUS-TYPE (44),ICF-BUS-TYPE (7298),Optional,3,N,,23940.htm
+CTM,25,,CFMTR-HIRE-DT (46),ICF-HIRE-DT (7299),Optional,6,N,,23940.htm
+CTM,26,,CFMTR-AML-TYPE (48),ICF-AML-TYPE (7310),Optional,2,N,,23940.htm
+CTM,27,,CFMTR-AML-RISK (45),ICF-AML-RISK (7300),Optional,11,AN,,23940.htm
+CTM,28-32,,CFMTR-EMPLOYER-NA{1-5} (44),ICF-EMPLOYER-NA (7301),Optional,40,AN,Note: These indexes are not for non-personal entities.,23940.htm
+CTM,33,,CFMTR-PROFES-STRT (44),ICF-PROFES-STRT (7322),Optional,4,N,,23940.htm
+CTM,34,,CFMTR-BPH-TYPE (54),ICF-BPH-TYPE (8702),Optional,2,N,,23940.htm
+CTM,35,,CFMTR-FAX-TYPE (67),ICF-FAX-TYPE (8703),Optional,2,N,,23940.htm
+CTM,36,,CFMTR-HPH-TYPE (66),ICF-HPH-TYPE (8704),Optional,2,N,,23940.htm
+CTM,37,,CFMTR-CPH-TYPE (70),ICF-CPH-TYPE (8705),Optional,2,N,,23940.htm
+CTM,38,,CFMTR-PPH-TYPE (69),ICF-PPH-TYPE (8706),Optional,2,N,,23940.htm
+CTM,39,,CFMTR-BPH-C-R-ST (52),ICF-BPH-C-R-ST (8707),Optional,2,N,,23940.htm
+CTM,40,,CFMTR-CELL-C-R-ST (56),ICF-CELL-C-R-ST (8708),Optional,2,N,,23940.htm
+CTM,41,,CFMTR-FAX-C-R-ST (61),ICF-FAX-C-R-ST (8709),Optional,2,N,,23940.htm
+CTM,42,,CFMTR-HPH-C-R-ST (64),ICF-HPH-C-R-ST (8710),Optional,2,N,,23940.htm
+CTM,43,,CFMTR-PPH-C-R-ST (72),ICF-PPH-C-R-ST (8711),Optional,2,N,,23940.htm
+CTM,44,,CFMTR-TIME-ZONE (68),ICF-TIME-ZONE (8712),Optional,2,N,,23940.htm
+CTM,45,,CFMTR-EMAL-C-R-ST (59),ICF-EMAL-C-R-ST (8713),Optional,2,N,,23940.htm
+CTM,46,,CFMTR-PASSWORD (50),ICF-PASSWORD (8724),Optional,30,N,,23940.htm
+CTM,47,,CFMTR-CONTACT-ST (57),ICF-CONTACT-ST,Optional,4,N,,23940.htm
+CTM,48,,CFMTR-CONTACT-END (53),ICF-CONTACT-END,Optional,4,N,,23940.htm
+CFC,1,,Customer type,ICF-MM-CUST-TYPE (563),Optional,1,AN,"Enter the client type code: P – Person. 1 – Person and VIP. C – Corporation. 6 – Corporation and VIP. Note: If you leave this field blank, it defaults to P (person).",23991.htm
+CFC,2,,Name,ICF-MM-NAME (562),Optional,32,AN,"Enter the client's full name or a portion of the last name. You do not need to use punctuation except in the following situations: Prefixes/suffixes — If you enter a prefix or suffix you must use a colon after the prefix and a colon before the suffix as shown in the examples below:Dr:Timothy Jack Washington / James Somers:Esq / Capt:John Smith:Sr First names with two words — If you enter a first name consisting of two words, use the following format:Sue Ann,,Smith / Mary Lou,A,Row / Nancy Ann,Margaret,Johnson John,,Di Angelo / Nancy Ann,W,Mc Donald / Chuck,,Van Voorhis If you do not know the client's full name, you can enter a minimum of two characters, followed by a question mark (?).",23991.htm
+CFC,3,,CFM-ADDR-KEY,ICF-MM-ADDR-KEY (566),Optional,15,AN,,23991.htm
+CFC,4,,CFM-TAX-ID-NBR,ICF-MM-TAX-ID (560),Optional,9,N,,23991.htm
+CFC,5,,CFK-CIF-NBR,ICF-CIF-NBR (525),Optional,10,N,"Fields Displayed The reply format is fixed. Each field, length, and type (digit or character) is listed in the order in which it displays. The reply for this transaction can be returned in one of three ways: If the client is not on the system or you entered the wrong information for the CFC transaction, the ERR000 — CUSTOMER NOT FOUND message displays. If an exact match is found, the Header field has a value of 1980. The system returns a reply from the CFC transaction in the format found under this header. If multiple potential matches are found, the Header field has a value of 1970. The system returns a reply from the CFC transaction in the format found under this header. Note: Pay close attention to the NOTEs within the field descriptions. Some fields are actually arrays that occur multiple times. CFC — CHECK FOR EXISTING CUSTOMER TRANSACTION REPLY",23991.htm
+CFG,,NEXT TRAN,Customer type,,Optional,3,AN,"Enter one of the following transaction codes to access another transaction: Accounts Name Inquiry (ANA) Customer Master Inquiry (CIQ) Customer Maintenance (Part 1) (CM1) Customer Maintenance (Part 2) (CM2) Customer Profile (CPR) Duplicates Resolver (DUP) Main Menu (MM) Seasonal Address Maintenance (SEA) Notes: All applications can access these transactions. Leave this field blank to display additional information (if it exists). Fields Displayed The application code and account number display next. ACCOUNT FLAGS display first, followed by CUSTOMER FLAGS. Any lockout, warning, and other flags associated with an account and its related customers display on the screen.",23994.htm
+CCR,,ACTION,,,Required,1,AN,Enter one of these action codes: Blank – Verify client numbers and display Consolidate Two Customers Update (CCU) transaction.,23996.htm
+CCR,,CUSTOMER A,,,Required,12,N,Enter the number of the customer master (CFM-) record to be deleted. All account and relationship information for this client transfers to the client you specify in the CUSTOMER B field.,23996.htm
+CCR,,CUSTOMER B,,,Required,12,N,Enter the number of the surviving customer master (CFM-) record. All account and relationship information from the client specified in the CUSTOMER A field transfers to this client.,23996.htm
+CCU,,ACTION,,,Required,1,AN,"This field is system-filled with U, which indicates you want to consolidate clients. you can change it to E to exit to the Main Menu. Fields Displayed The fields described below display twice. The first display provides information for client A (the client being deleted) and the second display provides information for client B (the surviving client). The first display (for client A) appears under the heading CUSTOMER TO BE DELETED – ALL REFERENCES TO THIS CUSTOMER WILL BE CHANGED TO REFER TO THE SURVIVING CUSTOMER RECORD BELOW. The second display (for client B) appears under the heading CUSTOMER TO SURVIVE – ALL REFERENCES TO THE ABOVE DELETED CUSTOMER WILL BE CHANGED TO REFER TO THIS CUSTOMER RECORD. Note: To inquire on a consolidated customer record, enter the CIF number when accessing the Customer Profile (CPR) transaction.",42833.htm
+BII,1,,CFM-ACCT-NBR,IM-BIM-CIF-NBR (6986),Required,10,N,,35732.htm
+BIM,1,,CFM-ACCT-NBR,IM-BIM-CIF-NBR (6986),Required,12,N,,35733.htm
+BIM,2,,Application code,IM-BIM-APPL-CODE (6987),Required,2,N,Enter the loans application code: 45 – Line of Credit 50 – Mortgage Loans 51 – Installment Loans 52 – Other Loans,35733.htm
+BIM,3,,Account number,IM-BIM-ACCT-NBR (6988),Required,10,N,Enter the loan or line of credit account number.,35733.htm
+BIM,4,,CFK-CB-CONSUM-IND (23),IMP-BIM-CB-CONSUM-IND (6990),Required,2,AN,Enter the customer bankruptcy information indicator.,35733.htm
+CON,1,,,ICF-ACTION (527),Required,1,AN,"Select the action: D – Delete the contact information in indexes 4–10. Important: Only set this index to D if you intend to delete all contact information. If you want to update existing information, select U and enter the new value in the appropriate index.",206882.htm
+CON,2,,CFM-ACCT-NBR,,Required,12,N,,206882.htm
+CON,3,,Type of contact,,Required,1,N,1 – Home telephone. 2 – Business telephone. 3 – Cellphone. 4 – Pager. 5 – Fax.,206882.htm
+CON,4,,Phone number,,Required,10,N,"Note: If index 1 is set to U, enter a new value to update this index. Otherwise, enter all 9’s to indicate no change.",206882.htm
+CON,5,,CFM-BUS-PHONE-EXT (49),,Dependent,6,N,"Extension. This index is valid only if index 3 is set to 2. Note: If index 1 is set to U, enter a new value to update this index. Otherwise, enter all 9’s to indicate no change.",206882.htm
+CON,6,,CFM-xxxx-PH-INTL,,Dependent,6,N,"International prefix. This index is not valid if index 3 is set to 4. Note: If index 1 is set to U, enter a new value to update this index. Otherwise, enter all 9’s to indicate no change.",206882.htm
+CON,7,,CFMTR-xxx-TYPE,,Required,2,N,"Code that indicates the type of telephone: 00 – Default. 01 – Personal landline. 02 – Business landline. 03 – Personal wireless. 04 – Business wireless. 05 – Fax. 06 – Pager. 07 – User defined. 08 – User defined. 09 – User defined.Notes: For cellphones (CFMTR-CPH-TYPE (70)), value 7 is defined as Text capable wireless.",206882.htm
+CON,8,,CFMTR-xxx-C-R-ST,,Required,2,N,Code that indicates whether consent for communication was given or denied: 00 – Not provided. 01 – Consent – Verbal. 02 – Consent – Written. 03 – Deny – Verbal. 04 – Deny – Written. 05 – Consent – Online channel. 06 – Deny – Online channel.Notes: Values 2–6 are valid only if index 3 is set to 4.,206882.htm
+CON,9,,CFM-NOSOL-xxx,,Required,1,N,"Code that indicates whether the client can be contacted through the option set in the CFMTR-xxx-TYPE field: 0 – Allowed. (Default) 1 – No solicitation. 2 – Do not call registry. Note: If index 1 is set to U, enter a new value to update this index. Otherwise, enter all 9’s to indicate no change.",206882.htm
+CON,10,,CFMTR-EMAL-C-R-ST (59),,Dependent,2,N,"This index is valid only if index 2 is set to 6. Notes: This transaction only updates the consent status associated with the primary email address. To perform maintenance on the primary email address, use the Customer Email Maintenance (EMU) transaction. If index 1 is set to D, the system changes this index to 00. If index 1 is set to U, enter a new value to update this index. Otherwise, enter all 9’s to indicate no change.",206882.htm
+CUL,1,,,ICF-ACTION,Required,1,AN,Action of the transaction: U – Update. D – Disable.,216292.htm
+CUL,2,,CFM-ACCT-NBR,ICF-CIF-NBR,Required,12,N,Client's CIF number.,216292.htm
+CUL,3,,FIS-CUST-AUTH,ICF-CUL-CUST-AUTH,Required,50,AN,Client authorization.,216292.htm
+CRP,,TRANSACTION CODE,,,Optional,3,AN,Enter one of the following transaction codes to access another transaction: Customer Master Inquiry (CIQ) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) Customer Profile (CPR) Customer-to- Customer Relationship Profile (CRP) Household Inquiry (HOU) Seasonal Address Maintenance (SEA) Note: You must also enter a value in SELECTED LINE to access another transaction.,24022.htm
+CRP,,SELECTED LINE,,,Required,2,N,Enter the line number that precedes the customer you want to select for additional review. Customers are listed on the lower portion of this screen. Fields displayed This transaction displays the fields described below. The customer's name and address are system-filled at the upper left of the screen. Two lines of comments (if they exist) will display under the name and address.,24022.htm
+CRU,,ACTION,,ICF-ACTION (527),Required,1,AN,"This field is system-filled with U, indicating you want to update a relationship between two customers. However, you can change the system-filled value: E or M– Exit to Main Menu U – Update relationships between customer (CFK-) records D – Delete all relationships between two customer (CFK-) records Customer A",24023.htm
+CRU,,CIF NUMBER,CFK-CIF-NBR,,System-filled,10,N,Customer number of the first customer.,24023.htm
+CRU,,CUST TYPE,CFM-CUST-TYPE,,System-filled,1,AN,Customer type code of the first customer: P – Person C – Corporation 1 – VIP person 6 – VIP corporation,24023.htm
+CRU,,TAX,CFM-TAX-ID-NBR,,System-filled,1,AN,Tax ID number of the first customer.,24023.htm
+CRU,,"Name, and address",,,System-filled,9,N,"The name, and address of the first customer displays below the customer type.",24023.htm
+CRU,,RELATIONSHIP WITH B,CFK-REL-CODE,,Optional,3,AN,"Enter the code indicating the relationship of customer A to customer B. See: Database fields, CFK-REL-CODE, for relationship code values. Note: Any three-character user-defined code can be used for the customer-to-customer relationship code.",24023.htm
+CRU,,ATM,CFK-ATM-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through an ATM: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,RIB,CFK-RIB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through retail internet banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,VRU,CFK-AUDIO-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through voice response: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,CST,CFK-CUST-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether this customer can access the accounts of the related customer through custodial processing: N – Do not use this customer in custodial processing / Y – Use this customer in custodial processing,24023.htm
+CRU,,DBC,CFK-DC-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through a debit card: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,EOD,CFK-EOD-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account when looking at related accounts for extended overdraft protection: N – Do not include this account / Y – Include this account,24023.htm
+CRU,,HBK,CFK-HB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through home banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,PFL,CFK-PFL-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through the customer's portfolio inquiry: N – Do not include this account on the portfolio inquiry / Y – Include this account on the portfolio inquiry,24023.htm
+CRU,,CIB,CFK-CIB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through commercial internet banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,PRC,CFK-PRC-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through relationship service charging: N – Do not include this account in relationship service charging / Y – Include this account in relationship service charging,24023.htm
+CRU,,LSB,CFK-LSB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the account should be included on the Loans to Single Borrowers report (LNA405): N – Do not include this account on the report / Y – Include this account on the report,24023.htm
+CRU,,PRF,CFK-PRF-ACCESS,,Dependent,1,AN,"Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF): N – Do not include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF) / Y – Include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF)",24023.htm
+CRU,,CEN,CFK-CEN-ACCESS (21),,Dependent,1,AN,Entity Relationships users only. Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include the funds from this account on entity relationship reports: N – Do not include the funds from this account on entity relationship reports / Y – Include the funds from this account on entity relationship reports,24023.htm
+CRU,,RWD,CFK-RWD-ACCESS,,Dependent,1,AN,Relationship Rewards users only. Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account in a reward incentive: N – Do not include this account in a reward incentive / Y – Include this account in a reward incentive Customer B,24023.htm
+CRU,,CIF NUMBER,CFK-CIF-NBR,,System-filled,10,N,Customer number of the second customer.,24023.htm
+CRU,,CUST TYPE,CFM-CUST-TYPE,,System-filled,1,AN,Customer type code of the second customer: P – Person C – Corporation 1 – VIP person 6 – VIP corporation,24023.htm
+CRU,,TAX,CFM-TAX-ID-NBR,,System-filled,1,AN,Tax ID number of the second customer.,24023.htm
+CRU,,"Name, and address",,,System-filled,9,N,"The name, and address of the second customer displays below the customer type.",24023.htm
+CRU,,RELATIONSHIP WITH A,CFK-REL-CODE,,Optional,3,AN,"Enter the code indicating the relationship of customer A to customer B. See: Database fields, CFK-REL-CODE, for relationship code values.",24023.htm
+CRU,,ATM,CFK-ATM-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through an ATM: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,RIB,CFK-RIB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through retail internet banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,VRU,CFK-AUDIO-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through voice response: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,CST,CFK-CUST-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether this customer can access the accounts of the related customer through custodial processing: N – Do not use this customer in custodial processing / Y – Use this customer in custodial processing,24023.htm
+CRU,,DBC,CFK-DC-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through a debit card: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,EOD,CFK-EOD-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account when looking at related accounts for extended overdraft protection: N – Do not include this account / Y – Include this account,24023.htm
+CRU,,HBK,CFK-HB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through home banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,PFL,CFK-PFL-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through the customer's portfolio inquiry: N – Do not include this account on the portfolio inquiry / Y – Include this account on the portfolio inquiry,24023.htm
+CRU,,CIB,CFK-CIB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through commercial internet banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,PRC,CFK-PRC-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the customer can access the accounts of the related customer through relationship service charging: N – Do not include this account in relationship service charging / Y – Include this account in relationship service charging,24023.htm
+CRU,,LSB,CFK-LSB-ACCESS,,Dependent,1,AN,Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether the account should be included on the Loans to Single Borrowers report (LNA405): N – Do not include this account on the report / Y – Include this account on the report,24023.htm
+CRU,,PRF,CFK-PRF-ACCESS,,Dependent,1,AN,"Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF): N – Do not include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF) / Y – Include this account on the Customer Profile (CPR), and the Customer Profile Inquiry (CPF)",24023.htm
+CRU,,CEN,CFK-CEN-ACCESS (21),,Dependent,1,AN,Entity Relationships users only. Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include the funds from this account on entity relationship reports: N – Do not include the funds from this account on entity relationship reports / Y – Include the funds from this account on entity relationship reports,24023.htm
+CRU,,RWD,CFK-RWD-ACCESS,,Dependent,1,AN,Relationship Rewards users only. Required if the relationship code (CFK-REL-CODE (50)) is AIR (access indicator relationship). Enter the code indicating whether to include this account in a reward incentive: N – Do not include this account in a reward incentive / Y – Include this account in a reward incentive,24023.htm
+CRU,,UPDATE ANOTHER / CUSTOMER TO / CUSTOMER / RELATIONSHIP,,,Optional,1,AN,Enter one of the following codes to indicate the next screen you want to access: Y– Display the Customer-to-Customer Relationship Update Request (CRR) screen / N or blank – Display Main Menu,24023.htm
+CRU,,CMB / Customer A relationship to customer B / Customer B,CFK-CMB-ACCESS; ICF-CMB-ACCESS-1 (8416),/ ICF-CMB-ACCESS-2 (8418),Dependent,1,AN,Required if the relationship code (where CFK-REL-CODE (50)) is set to AIR (access indicator relationship). Enter the code indicating whether the customer can access the account through commercial mobile banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only,24023.htm
+CRU,,RMB / Customer A relationship to customer B / Customer B,CFK-RMB-ACCESS; ICF-RMB-ACCESS-1 (8417),/ ICF-RMB-ACCESS-2 (8419),Dependent,1,AN,Required if the relationship code (where CFK-REL-CODE (50)) is set to AIR (access indicator relationship). Enter the code indicating whether the customer can access the account through retail mobile banking: N – No access / I – Inquiry only / U – Update allowed / D – Deposit only Press XMT.,24023.htm
+CRR,,ACTION,,ICF-ACTION (527),Required,1,AN,"Enter E to exit to the Main Menu, or leave this field blank to proceed to one of the following screens: Customer-to- Customer Relationship Update (CRU) Duplicates Resolver (DUP) Note: If you leave ACTION blank, you must enter at least one of the following for each customer (A and B): CIF NUMBER CUSTOMER TYPE and NAME TAX ID NUMBER If you do not enter this information, error messages ERR000 CUST1 SELECTION NOT ENTD and/or ERR000 CUST2 SELECTION NOT ENTD display. Customer A",24024.htm
+CRR,,CIF NUMBER,CFK-CIF-NBR,ICF-ACCT-NBR (524),Optional,12,N,Enter the customer master (CFM-) record number of the first customer.,24024.htm
+CRR,,CUSTOMER TYPE,CFM-CUST-TYPE,ICF-CUST-TYPE-1 (607),Optional,1,AN,Enter the customer type code: P = Person (default) / C = Corporation,24024.htm
+CRR,,CUSTOMER NAME,CFM-DISPLAY-NAME (118),ICF-CUST-NAME-1 (608),Optional,40,AN,Enter the first customer's name or a portion of the last name of the first customer.,24024.htm
+CRR,,TAX ID NUMBER,CFM-TAX-ID-NBR,ICF-CUST-TAX-1 (609),Optional,9,N,Enter the tax ID number of the first customer. Note: Enter at least one of the following for Customer B: CIF NUMBER CUSTOMER TYPE and NAME TAX ID NUMBER Customer B,24024.htm
+CRR,,CIF NUMBER,CFK-CIF-NBR,ICF-CIF-NBR (525),Optional,10,N,Enter the customer master (CFM-) record number of the second customer.,24024.htm
+CRR,,CUSTOMER TYPE,CFM-CUST-TYPE,ICF-CUST-TYPE-2 (610),Optional,1,AN,Enter the customer type code: P = Person (default) / C = Corporation,24024.htm
+CRR,,CUSTOMER NAME,CFM-DISPLAY-NAME (118),ICF-CUST-NAME-2 (611),Optional,40,AN,Enter the second customer's name or a portion of the last name of the second customer.,24024.htm
+CRR,,TAX ID NUMBER,CFM-TAX-ID-NBR,ICF-CUST-TAX-2 (612),Optional,9,N,"Enter the tax ID number of the second customer. Press XMT. The next screen to display depends on the values entered in the ACTION and customer selection fields. If you entered E in the ACTION field, the Main Menu displays. If you left the ACTION field blank and entered customer selection data for both customers, one of the following screens displays: Duplicates Resolver (DUP) for the first customer — displays when selection data entered for the first customer matches more than one customer master (CFM-) record Duplicates Resolver (DUP) for the second customer — displays when selection data entered for the first customer matches only one existing record (or duplicates on first customer is resolved) and selection data entered for second customer matches more than one customer record Customer-to-Customer Relationship Update (CRU) — displays when both customers are uniquely selected and is used to establish a relationship between the two customers",24024.htm
+CIQ,,NEXT TRAN,,,Optional,2,AN,"Enter one of the following transaction codes. The transaction you enter displays after you review the fields that appear on this screen and submit. Note: You can access these transactions from any application. Main Menu (MM) External Relationship Maintenance (ERM) Duplicates Resolver (DUP) Customer Maintenance Part 1 (CM1) Customer (Personal) Maintenance Part 2 (CM2) Customer (Corporate) Maintenance Part 2 (CM3) Customer Profile (CPR) Customer Mailing Address Maintenance (MAM) Seasonal Address Maintenance (SEA) Household Inquiry (HOU) Customer Flag Maintenance (CCM) Mark Suspect Customer (MRK) CFM Trailer Maintenance (CTM) Customer Services/Product Maintenance (BSV) Customer ID Maintenance (CID) Field Change (FL) Alpha Field Change (AFL) Notes: If a client has a CFM trailer (CFMTR-) record attached that contains additional information, this field system-fills with CTM and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the CFM Trailer Maintenance transaction (CTM) displays. If a client does not have a CFM trailer (CFMTR-) record, but does have a CFM services (CFMSR-) record attached, this field system-fills with BSV and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the Customer Services/Product Maintenance (BSV) transaction displays. This transaction displays the fields for non-corporate customers described below.",24000.htm
+CIQ,,NEXT TRAN,,,Optional,3,AN,"Enter one of the following transaction codes. The transaction you enter displays after you review the fields that appear on this screen and submit. Note: You can access these transactions from any application. Main Menu (MM) External Relationship Maintenance (ERM) Customer (Personal) Detail Inquiry (screen 1) (CIQ) Duplicates Resolver (DUP) Customer Maintenance Part 1 (CM1) Customer (Personal) Maintenance Part 2 (CM2) Customer (Corporate) Maintenance Part 2 (CM3) Customer Profile (CPR) Customer Mailing Address Maintenance (MAM) Seasonal Address Maintenance (SEA) Household Inquiry (HOU) Customer Flag Maintenance (CCM) Mark Suspect Customer (MRK) CFM Trailer Maintenance (CTM) Customer Services/Product Maintenance (BSV) Customer ID Maintenance (CID) Field Change (FL) Alpha Field Change (AFL) Note: If a client has a CFM trailer (CFMTR-) record attached that contains additional information, this field system-fills with CTM and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the CFM Trailer Maintenance transaction (CTM) displays. If a client does not have a CFM trailer (CFMTR-) record, but does have a CFM services (CFMSR-) record attached, this field system-fills with BSV and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the Customer Services/Product Maintenance (BSV) transaction displays. Fields Displayed This transaction displays the following fields.",24000.htm
+CIQ,,NEXT TRAN,,,Optional,3,AN,"Enter one of the following transaction codes. The transaction you enter displays after you review the fields that appear on this screen and submit. Note: You can access these transactions from any application. Main Menu (MM) External Relationship Maintenance (ERM) Duplicates Resolver (DUP) Customer Maintenance Part 1 (CM1) Customer (Personal) Maintenance Part 2 (CM2) Customer (Corporate) Maintenance Part 2 (CM3) Customer Profile (CPR) Customer Mailing Address Maintenance (MAM) Seasonal Address Maintenance (SEA) Household Inquiry (HOU) Customer Flag Maintenance (CCM) Mark Suspect Customer (MRK) CFM Trailer Maintenance (CTM) Customer Services/Product Maintenance (BSV) Customer ID Maintenance (CID) Field Change (FL) Alpha Field Change (AFL) Notes: If a client has a CFM trailer (CFMTR-) record attached that contains additional information, this field system-fills with CTM and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the CFM Trailer Maintenance transaction (CTM) displays. If a client does not have a CFM trailer (CFMTR-) record, but does have a CFM services (CFMSR-) record attached, this field system-fills with BSV and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the Customer Services/Product Maintenance (BSV) transaction displays. Fields Displayed This transaction displays the fields described below. The client's primary name and address display in the upper left corner of the screen. The seasonal address (if one exists) displays directly under the primary address. The seasonal address also lists FROM and THRU dates, status values of TEMP (temporary) or PERM (permanent), and the seasonal home and business contact phone numbers (if any). Note: If the address belongs to the next of kin or a contact, an * prints after address line 1. The first six fields display on the left of the screen under the heading DEMO DATA.",23998.htm
+CIQ,,NEXT TRAN,,,Optional,3,AN,"Enter one of the following transaction codes. The transaction you enter displays after you review the fields that appear on this screen and submit. Note: You can access these transactions from any application. Main Menu (MM) External Relationship Maintenance (ERM) Customer (Personal) Detail Inquiry (screen 1) (CIQ) Duplicates Resolver (DUP) Customer Maintenance Part 1 (CM1) Customer (Personal) Maintenance Part 2 (CM2) Customer (Corporate) Maintenance Part 2 (CM3) Customer Profile (CPR) Customer Mailing Address Maintenance (MAM) Seasonal Address Maintenance (SEA) Household Inquiry (HOU) Customer Flag Maintenance (CCM) Mark Suspect Customer (MRK) CFM Trailer Maintenance (CTM) Customer Services/Product Maintenance (BSV) Customer ID Maintenance (CID) Field Change (FL) Alpha Field Change (AFL) Note: If a client has a CFM trailer (CFMTR-) record attached that contains additional information, this field system-fills with CTM and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the CFM Trailer Maintenance transaction (CTM) displays. If a client does not have a CFM trailer (CFMTR-) record, but does have a CFM services (CFMSR-) record attached, this field system-fills with BSV and the PROMPT FOR MORE message appears at the bottom of the screen. If you submit, the Customer Services/Product Maintenance (BSV) transaction displays. Field Displayed This transaction displays the following fields.",23998.htm
+CM3,1,,,ICF-ACTION (527),Required,1,AN,E – Exit to the Main Menu. R – Refresh screen with original data.,23999.htm
+CM3,2,,CFM-ACCT-NBR,ICF-CIF-NBR (525),System-filled,10,N,,23999.htm
+CM3,3,,CFM-SIC-CODE (24),ICF-SIC-CODE (576),,6,N,,23999.htm
+CM3,4,,CFM-MISC-ID (15),ICF-MISC-ID (571),,15,AN,,23999.htm
+CM3,5,,CFM-OPENING-RSN (37),ICF-OPENING-RSN (586),,2,N,,23999.htm
+CM3,6,,CFM-CREDIT-RATING (38),ICF-CREDIT-RATING (587),,5,AN,,23999.htm
+CM3,7,,CFM-CERT-TYPE (75),ICF-CERT-TYPE (906),,2,N,,23999.htm
+CM3,8,,CFM-RES-CNTRY-ABR (84),ICF-RES-CNTRY-ABR (904),,2,AN,,23999.htm
+CM3,9,,CFM-CERT-DT (36),ICF-CERT-DT (589),,6,N,,23999.htm
+CM3,10,,CFM-CERT-PCT (73),ICF-CERT-PCT (905),,4,N,,23999.htm
+CM3,11,,CFM-HOUSEHOLD-NBR (10),ICF-HOUSEHOLD-NBR (578),,10,N,,23999.htm
+CM3,12–13,,NP-DATA (60),ICF-COMMENTS-1 (579) and ICF-COMMENTS-2 (580),,64,AN,,23999.htm
+CM3,14,,CFM-NV-OPTION (70),ICF-INV-OPTION (6607),System-filled,1,N,,23999.htm
+CM3,15,,CFM-AFFILIATE-NBR (125),ICF-AFFILIATE-NBR (7290),Optional,12,AN,,23999.htm
+CM3,16,,CFM-HOME-PH-INTL (129),ICF-HOME-PH-INTL (7291),Optional,6,N,,23999.htm
+CM3,17,,CFM-BUS-PH-INTL (128),ICF-BUS-PH-INTL (7292),Optional,6,N,,23999.htm
+CM3,18,,CFM-CELL-PH-INTL (130),ICF-CELL-PH-INTL (7293),Optional,6,N,,23999.htm
+CM3,19,,CFM-CELL-PHONE (127),ICF-CELL-PHONE (7294),Optional,10,N,,23999.htm
+CM3,21,,CFM-CTR-EXMT-AMT (126),ICF-CTR-EXMT-AMT (7296),Optional,6,N,,23999.htm
+CM3,22,,CFM-CTR-EXMT-STRT (106),ICF-CTR-EXMT-STRT (7303),Optional,6,N,,23999.htm
+CM3,23,,CFM-CTR-EXMT-END (105),ICF-CTR-EXMT-END (7297),Optional,6,N,,23999.htm
+CM3,24,,CFM-CTR-EXEMPT-ST (104),ICF-CTR-EXEMPT-ST (7302),Optional,2,N,,23999.htm
+CM3,25,,CFM-INC-CNTRY-ABR (133),ICF-INC-CNTRY-ABR (7302),Optional,2,AN,,23999.htm
+CM3,26,,CFM-FAX-PH-INTL (134),ICF-FAX-PH-INTL (7321),Optional,6,N,,23999.htm
+CM3,27,,CFM-OCCUPATION (136),ICF-OCCUPATION (7437),Optional,28,AN,,23999.htm
+CM3,28,,CFM-ITIN-EXPIR-DT (145) ICF-ITIN-EXPIR-DT(8072),,,,,Skip this index; it does not apply to corporate clients.,23999.htm
+CM3,29,,CFM-FATCA-CLASS (146),ICF-FATCA-CLASS (8073),Optional,2,N,,23999.htm
+CM3,30,,CFM-FFI-VERIFY-DT (147),ICF-FFI-VERIFY-DT (8074),Optional,6,N,,23999.htm
+CM3,31,,CFM-W8BENE-REQ-DT (148),ICF-W8BENE-REQ-DT (8075),Optional,6,N,,23999.htm
+CM3,32,,CFM-CERT-LOB-CAT (156),ICF-CERT-LOB-CAT (8700),System-filled,2,N,,23999.htm
+CM2,1,,,ICF-ACTION (527),Required,1,AN,Action code: E – Exit to the Main Menu. R – Refresh screen with original data.,24001.htm
+CM2,2,,CFM-ACCT-NBR,ICF-CIF-NBR (525),System-filled,10,N,,24001.htm
+CM2,3,,CFM-OWN-RENT (18),ICF-OWN-RENT (567),,1,AN,,24001.htm
+CM2,4,,CFM-OCCUP-CODE (17),ICF-OCCUP-CODE (575),,3,N,,24001.htm
+CM2,5,,CFM-RACE (19),ICF-RACE (568),,2,AN,,24001.htm
+CM2,6,,CFM-SEX (23),ICF-SEX (569),,1,AN,,24001.htm
+CM2,7,,CFM-INCOME-LEVEL (11),ICF-INCOME-LEVEL (573),,2,N,,24001.htm
+CM2,8,,CFM-EDUC-LEVEL (7),ICF-EDUC-LEVEL (572),,2,N,,24001.htm
+CM2,9,,CFM-MARITAL-ST (14),ICF-MARITAL-ST (570),,1,AN,,24001.htm
+CM2,10,,CFM-NBR-DEPEND (16),ICF-NBR-DEPEND (574),,2,N,,24001.htm
+CM2,11,,CFM-LIFESTYLE-CD (12),ICF-LIFESTYLE-CD (585),,5,N,,24001.htm
+CM2,12,,CFM-CERT-TYPE (75),ICF-CERT-TYPE (906),Optional,2,N,"Note: If you set this index or indexes 13 or 14, you must set all three of the indexes.",24001.htm
+CM2,13,,CFM-RES-CNTRY-ABR (84),ICF-RES-CNTRY-ABR (904),Optional,2,AN,,24001.htm
+CM2,14,,CFM-CERT-DT (36),ICF-CERT-DT (589),Optional,6,N,,24001.htm
+CM2,15,,CFM-CERT-PCT (73),ICF-CERT-PCT (905),,4,N,,24001.htm
+CM2,16,,CFM-MISC-ID (15),ICF-MISC-ID (571),,15,AN,,24001.htm
+CM2,17,,CFM-OPENING-RSN (37),ICF-OPENING-RSN (586),,2,N,,24001.htm
+CM2,18,,CFM-CREDIT-RATING (38),ICF-CREDIT-RATING (587),,5,AN,,24001.htm
+CM2,19,,CFM-HOUSEHOLD-NBR (10),ICF-HOUSEHOLD-NBR (578),,10,N,,24001.htm
+CM2,20–21,,NP-DATA (60),ICF-COMMENTS-1 (579) and ICF-COMMENTS-2 (580),,32,AN,,24001.htm
+CM2,22,,CFM-NV-OPTION (70),ICF-INV-OPTION (6607),System-filled,1,N,,24001.htm
+CM2,23,,CFM-AFFILIATE-NBR (125),ICF-AFFILIATE-NBR (7290),Optional,12,AN,,24001.htm
+CM2,24,,CFM-HOME-PH-INTL (129),ICF-HOME-PH-INTL (7291),Optional,6,N,,24001.htm
+CM2,25,,CFM-BUS-PH-INTL (128),ICF-BUS-PH-INTL (7292),Optional,6,N,,24001.htm
+CM2,26,,CFM-CELL-PH-INTL (130),ICF-CELL-PH-INTL (7293),Optional,6,N,,24001.htm
+CM2,27,,CFM-CELL-PHONE (127),ICF-CELL-PHONE (7294),Optional,10,N,,24001.htm
+CM2,28,,CFM-ORG-CNTRY-ABR (132),ICF-ORG-CNTRY-ABR (7309),Optional,2,AN,,24001.htm
+CM2,29,,CFM-FAX-PH-INTL (134),ICF-FAX-PH-INTL (7321),Optional,6,N,,24001.htm
+CM2,30,,CFM-OCCUPATION (136),ICF-OCCUPATION (7437),Optional,28,AN,,24001.htm
+CM2,31,,CFM-ITIN-EXPIR-DT (145),ICF-ITIN-EXPIR-DT (8072),Optional,6,N,,24001.htm
+CM2,32,,CFM-FATCA-CLASS (146),ICF-FATCA-CLASS (8073),Optional,2,N,,24001.htm
+CM2,33,,CFM-FFI-VERIFY-DT (147),ICF-FFI-VERIFY-DT (8074),Optional,6,N,,24001.htm
+CM2,34,,CFM-W8BENE-REQ-DT (148),ICF-W8BENE-REQ-DT (8075),Optional,6,N,,24001.htm
+CM2,35,,CFM-CERT-LOB-CAT (156),ICF-CERT-LOB-CAT (8700),System-filled,2,N,,24001.htm
+EMU,1,,Action code,ICF-ACTION (527),Required,1,AN,Action code: A – Add. C – Change.,24004.htm
+EMU,2,,CFMEM-APPL-CODE,ICF-APPL-CODE (523),Required,2,N,,24004.htm
+EMU,3,,CFMEM-ACCT-NBR,ICF-CIF-NBR (525),Required,10,N,,24004.htm
+EMU,4,,CFMEM-SEQ (7),ICF-EMU-CFMEM-SEQ (7082),Dependent,2,N,"If index 1 is set to: A and you do not set a value in this index, the system automatically assigns the first available sequence number. C, this index is required.",24004.htm
+EMU,5,,CFMEM-EMAIL-ADDR (1),ICF-EMU-NEW-EMAIL-ADDR (7086),Dependent,50,AN,"If index 1 is set to: A, you must set this index to the new client email address.",24004.htm
+EMU,6,,CFMEM-MISC-CODE (2),ICF-EMU-MISC-CODE (7090),Optional,2,N,,24004.htm
+EMU,7,,CFMEM-MISC-DATE (3),ICF-EMU-MISC-DATE (7091),Optional,6,N,,24004.htm
+EMU,8,,CFMEM-FAILURE-CNT (10),ICF-EMU-FAIL-CODE (7083),Optional,1,AN,,24004.htm
+CCM,1,ACTION,,,Optional,1,AN,Enter one of the following action codes: E – Exit to Main Menu.,42830.htm
+CCM,,CUSTOMER,CFM-LINE{1},,System-filled,,,,42830.htm
+CCM,2,CIF NUMBER,CFM-ACCT-NBR,,System-filled,,,,42830.htm
+CCM,,CURRENT LOCK FLAGS,CFM-LOCK-FLAG (81),,System-filled,,,,42830.htm
+CCM,3–6,SET FLAG,CFM-LOCK-FLAG (81),,Optional,2,N,,42830.htm
+CCM,7–10,RESET FLAG,CFM-LOCK-FLAG (81),,Optional,2,N,,42830.htm
+CCM,,CURRENT WARN / FLAGS,CFM-WARN-FLAG (85),,System-filled,,,,42830.htm
+CCM,11–14,SET FLAG,CFM-WARN-FLAG (85),,Optional,2,N,,42830.htm
+CCM,15–18,RESET FLAG,CFM-WARN-FLAG (85),,Optional,2,N,,42830.htm
+HIS,1,,CIFHS-ACCT-NBR (3),ICF-CIF-NBR (525),Required,10,N,,145534.htm
+HIS,2,,History type,ICF-HIS-HIST-TYPE (8252),Optional,1,AN,"Enter the type of RCIF history to display (populated from ICF-HIS-REPOS-HTYPE when applicable): Blank or A – All changes. (Default) B – Bank services changes only (BSV). C – Client changes excluding AIM, BSV, EMU, LK1, and RLM. E – Email changes only (EMU). R – Relationships only (AIM, LK1, and RLM).",145534.htm
+HIS,3,,History begin date,ICF-HIS-BEGIN-DATE (8253),Optional,6,N,Enter the earliest history date to display: Blank – All. (Default),145534.htm
+HIS,4,,Latest history date,ICF-HIS-END-DATE (8254),Optional,6,N,Enter the latest history date to display. This date must be later than the beginning date: Blank – All. (Default) MMDDYY – Specific ending date (pre-filled from ICF-HIS-REPOS-EDATE when applicable).,145534.htm
+CID,1,NEXT TRAN,,,Dependent,3,AN,Required for inquiry only. Enter one of the following transaction codes to access another transaction: Customer Services/Product Maintenance (BSV) Customer Code Maintenance (CCM) Customer Detail Inquiry (CIQ) Customer Maintenance (Part 1) (CM1) Customer (Personal) Maintenance (Part 2) (CM2) Customer (Corporate) Maintenance (Part 2) (CM3) Customer Profile (CPR) Customer-to-Customer Relationship Profile (CRP) Household Inquiry (HOU) Customer Mailing Address Maintenance (MAM) Mark Suspect Customer (MRK),24006.htm
+CID,2,ACTION,,,Required,1,AN,Enter one of the following codes: U – Update existing information.,24006.htm
+CID,,CUSTOMER'S NAME,,,System-filled,,,Customer's name.,24006.htm
+CID,3,CUSTOMER'S CIF / NUMBER,CFM-ACCT-NBR,,System-filled,10,N,,24006.htm
+CID,4,TYPE,CFMID-TYPE{1},,Optional,3,AN,,24006.htm
+CID,5,DATA,CFMID-DATA{1},,Dependent,32,AN,Required if you entered a value in index 4.,24006.htm
+CID,6,ISSUED BY,CFMID-ISSUED-BY{1},,Dependent,25,AN,Required if you entered a value in index 4.,24006.htm
+CID,7,ISSUE DT,CFMID-ISSUE-DT{1},,Optional,6,N,,24006.htm
+CID,8,EXP DT,CFMID-EXPIR-DT{1},,Dependent,6,N,Required if you entered a value in index 4.,24006.htm
+CID,9,TYPE,CFMID-TYPE{2},,Optional,3,AN,,24006.htm
+CID,10,DATA,CFMID-DATA{2},,Dependent,32,AN,Required if you entered a value in index 9.,24006.htm
+CID,11,ISSUED BY,CFMID-ISSUED-BY{2},,Dependent,25,AN,Required if you entered a value in index 9.,24006.htm
+CID,12,ISSUE DT,CFMID-ISSUE-DT{2},,Optional,6,N,,24006.htm
+CID,13,EXP DT,CFMID-EXPIR-DT{2},,Dependent,6,N,Required if you entered a value in index 9.,24006.htm
+CID,14,TYPE,CFMID-TYPE{3},,Optional,3,AN,,24006.htm
+CID,15,DATA,CFMID-DATA{3},,Dependent,32,AN,Required if you entered a value in index 14.,24006.htm
+CID,16,ISSUED BY,CFMID-ISSUED-BY{3},,Dependent,25,AN,Required if you entered a value in index 14.,24006.htm
+CID,17,ISSUE DT,CFMID-ISSUE-DT{3},,Optional,6,N,,24006.htm
+CID,18,EXP DT,CFMID-EXPIR-DT{3},,Dependent,6,N,Required if you entered a value in index 14.,24006.htm
+CID,19,ID NONDOC METHOD,CFMID-NONDOC-METH,,Optional,40,AN,,24006.htm
+CID,20,ID VERIFY DATE,CFMID-VERIFY-DT,,Optional,6,N,,24006.htm
+CID,21,LOC,CFMID-DATA-LOC,,Optional,16,N,,24006.htm
+MAM,1,ACTION,,ICF-ACTION,Required,1,AN,"System-filled with an action code of U, which indicates the existing information will be updated. You can change this field to to any of the following: D – Delete existing information. E – Exit to the Main Menu. Note: The CIF number you entered on the Main Menu displays across from this index. You cannot change it.",24009.htm
+MAM,,MAILING ADDRESS,,,Required,40,AN,"Enter the correct address. Punctuation is not required. Notes: The system edits for proper two-digit alpha state codes and appropriate ZIP code information. For example, if you enter FLA for Florida, you will receive an error message because the system requires two-digit state codes. In addition, the system prompts you if the ZIP code is incorrect for the state. You can only enter five lines of data. If the address is foreign, the country name must be on the last line by itself.",24009.htm
+MAM,3,INFO/ATTN.,CFM-INFO-ATTN (107),ICF-ALT-INFO-ATTN (6985),Optional,40,AN,,24009.htm
+MAM,4,ADDITIONAL ADDR.,CFM-ADDITION-ADDR (96),ICF-ALT-ADDITION-ADDR (6968),Optional,40,AN,,24009.htm
+MAM,5,DELIVERY,CFM-DELIVERY-ADDR (95),ICF-ALT-DELIVERY-ADDR,Optional,40,AN,,24009.htm
+MAM,6,CITY,CFM-CITY (64),ICF-ALT-CITY,Dependent,28,AN,Required for domestic addresses.,24009.htm
+MAM,7,STATE,CFM-STATE (65),ICF-ALT-STATE,Dependent,2,AN,Required for domestic addresses.,24009.htm
+MAM,8,ZIP,CFM-ZIP-CODE (110),ICF-ALT-ZIP-CODE,Dependent,10,AN,Required for domestic addresses.,24009.htm
+MAM,9,COUNTRY,CFM-COUNTRY (66),ICF-ALT-COUNTRY,Dependent,25,AN,Required if the address is in a foreign country.,24009.htm
+MAM,10,FOREIGN OVERRIDE,,ICF-ALT-FOREIGN-OVERRIDE,Dependent,1,AN,"Required if the address is in a foreign country. If the address is foreign, enter F in the box. If the address is American, leave this box blank.",24009.htm
+MAM,11,LETTER OVERRIDE,,ICF-ACK-LTR-OVR,Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the box.",24009.htm
+MAM,,DATE LAST ADDR,CFM-DT-LAST-ADDR,,System-filled,6,N,,24009.htm
+MAM,,DATE LAST FM,CFM-DT-LAST-FM,,System-filled,6,N,,24009.htm
+CM1,1,,,ICF-ACTION (527),Required,1,AN,Action code: B – Return to the Duplicates Resolver (DUP) screen. E – Exit to the Main Menu.,24011.htm
+CM1,2,,CFK-CIF-NBR,ICF-CIF-NBR (525),System-filled,10,N,,24011.htm
+CM1,3,,CFM-NAME-PREFIX (59),ICF-TITLE (529),System-filled,6,AN,,24011.htm
+CM1,4,,CFM-FIRST-NAME (60),ICF-FIRST-NAME (6964),System-filled,40,AN,,24011.htm
+CM1,5,,CFM-STATUS (27),ICF-STATUS-IND (591),System-filled,1,AN,,24011.htm
+CM1,6,,CFM-MIDDLE-NAME (61),ICF-MIDDLE-NAME (6965),System-filled,40,AN,,24011.htm
+CM1,7,,CFM-LAST-NAME (62),ICF-LAST-NAME (6966),System-filled,40,AN,,24011.htm
+CM1,8,,CFM-NAME-SUFFIX (63),ICF-SUFFIX (530),System-filled,6,AN,,24011.htm
+CM1,9,,CFM-DISPLAY-NAME (118),ICF-DISPLAY-NAME (6967),System-filled,40,AN,,24011.htm
+CM1,10,,CFM-INFO-ATTN (107),ICF-INFO-ATTN (6985),System-filled,40,AN,,24011.htm
+CM1,11,,CFM-ADDITION-ADDR (96),ICF-ADDITION-ADDR (6968),System-filled,40,AN,,24011.htm
+CM1,12,,CFM-ADDRESS-IND (67),ICF-ADDRESS-IND (592),System-filled,1,AN,,24011.htm
+CM1,13,,CFM-DELIVERY-ADDR (95),ICF-DELIVERY-ADDR (6969),System-filled,40,AN,,24011.htm
+CM1,14,,,ICF-ACK-LTR-OVR (6773),System-filled,1,AN,"Note: If you do not want to print a name and/or address change acknowledgment letter, set this index to X.",24011.htm
+CM1,15,,CFM-CITY (64),ICF-CITY (6970),System-filled,28,AN,,24011.htm
+CM1,16,,CFM-STATE (65),ICF-STATE (6971),System-filled,2,AN,,24011.htm
+CM1,17,,CFM-ZIP-CODE (110),ICF-ZIP-CODE (6972),System-filled,10,AN,,24011.htm
+CM1,18,,CFM-COUNTRY (66),ICF-COUNTRY (6973),System-filled,25,AN,,24011.htm
+CM1,19,,CFM-FOREIGN-IND (114),ICF-FOREIGN-OVR (532),System-filled,1,AN,,24011.htm
+CM1,20,,CFM-CUST-TYPE (5),ICF-CUST-TYPE (533),System-filled,1,AN,,24011.htm
+CM1,21,,CFM-TAX-ID-NBR (28),ICF-TAX-ID-NBR (535),System-filled,9,N,,24011.htm
+CM1,22,,CFM-TAX-ID-TYPE (29),ICF-TAX-ID-TYPE (546),System-filled,1,AN,,24011.htm
+CM1,23,,,ICF-TAX-ID-STATUS (534),System-filled,1,AN,"Code that indicates whether the CFM-TAX-ID-NBR is certified: Blank – No tax ID number and type, or no tax ID number, and the type is A. C – Certified.",24011.htm
+CM1,24,,CFM-HOME-PHONE (9),ICF-HOME-PHONE (538),System-filled,10,AN,,24011.htm
+CM1,25,,CFM-BUS-PHONE (2),ICF-BUS-PHONE (537),System-filled,10,N,,24011.htm
+CM1,26,,CFM-BIRTH-DATE (1),ICF-BIRTH-DATE (536),System-filled,8,N,,24011.htm
+CM1,27,,CFM-BUS-PHONE-EXT (49),ICF-BUS-PHONE-EXT (5400),System-filled,6,N,,24011.htm
+CM1,28,,CFM-EMPLOYEE-CD (8),ICF-EMPLOYEE-CD (539),System-filled,1,N,,24011.htm
+CM1,29,,CFM-CRA-NBR (39),ICF-CRA-NBR (544),System-filled,6,N,,24011.htm
+CM1,30,,CFM-CENSUS-TRACT (3),ICF-CENSUS-TRACT (541),System-filled,7,N,,24011.htm
+CM1,31,,CFM-LOC-CODE (13),ICF-LOC-CODE (543),System-filled,6,N,,24011.htm
+CM1,32,,CFM-SMSA-NBR (25),ICF-SMSA-NBR (540),System-filled,5,N,,24011.htm
+CM1,33,,CFM-COUNTY-CODE (4),ICF-COUNTY-CODE (542),System-filled,4,N,,24011.htm
+CM1,34,,CFM-ORIG-NBR (31),ICF-ORIG-BR (526),System-filled,3,N,,24011.htm
+CM1,35,,CFM-DEATH-DT (102),ICF-DEATH-DT (6784),System-filled,6,N,,24011.htm
+CM1,36,,CFM-PRIVACY-IND (47),ICF-PRIVACY-IND (5354),System-filled,1,AN,,24011.htm
+CM1,37,,CFM-AFF-INFO-IND (50),ICF-AFF-INFO-IND (5385),System-filled,1,N,,24011.htm
+CM1,38,,CFM-NOSOL-EMAIL (51),ICF-NOSOL-EMAIL (5386),System-filled,1,N,,24011.htm
+CM1,39,,CFM-NOSOL-MAIL (52),ICF-NOSOL-MAIL (5387),System-filled,1,N,,24011.htm
+CM1,40,,CFM-NOSOL-PHONE (53),ICF-NOSOL-PHONE (5388),System-filled,1,N,,24011.htm
+CM1,41,,CFM-NOSOL-FAX (54),ICF-NOSOL-FAX (5389),System-filled,1,N,,24011.htm
+CM1,42,,CFM-DEATH-SRC (157),ICF-DEATH-SRC (8699),System-filled,2,N,,24011.htm
+CM1,43,,CFM-NOSOL-BUS (158),ICF-NOSOL-BUS (8718),System-filled,1,N,,24011.htm
+CM1,44,,CFM-NOSOL-CELL (159),ICF-NOSOL-CELL (8719),System-filled,1,N,,24011.htm
+CM1,45,,CFM-NOSOL-PAGER (160),ICF-NOSOL-PAGER (8720),System-filled,1,N,,24011.htm
+CM1,46,,CFM-NAICS-CODE (83),ICF-NAICS-CODE (7295),System-filled,6,N,,24011.htm
+CM1,,DATE LAST ADDR,CFM-DT-LAST-ADDR (58),,System-filled,6,N,,24011.htm
+CM1,,DATE LAST FM,CFM-DT-LAST-FM (35),,System-filled,5,N,,24011.htm
+CMI,1,,CFM-CUST-TYPE,ICF-MM-CUST-TYPE (563),Optional,1,AN,"Note: If you leave this field blank, it defaults to P (person).",24012.htm
+CMI,2,,Name,ICF-MM-NAME (562),Optional,32,AN,"Enter the clients's full name or a portion of the last name. You do not need to use punctuation except in the following situations: Prefixes/suffixes — If you enter a prefix or suffix you must use a colon after the prefix and a colon before the suffix as shown in the examples below:Dr:Timothy Jack Washington James Somers:Esq Capt:John Smith:Sr First names with two words — If you enter a first name consisting of two words, use the following format:Sue Ann,,Smith Mary Lou,A,Row Nancy Ann,Margaret,Johnson Last names with two words — If you enter a last name consisting of two words, use the following format:John,,Di Angelo Nancy Ann,W,Mc Donald Chuck,,Van Voorhis If you do not know the client's full name, you can enter a minimum of two characters, followed by a question mark (?).",24012.htm
+CMI,3,,CFM-ADDR-KEY,ICF-MM-ADDR-KEY (566),Optional,15,AN,,24012.htm
+CMI,4,,CFM-TAX-ID-NBR,ICF-MM-TAX-ID (560),Optional,9,N,,24012.htm
+CMI,5,,CFM-ACCT-NBR,ICF-CIF-NBR (525),Optional,10,N,"Fields Displayed The reply format is fixed. Each field, length, and type (digit or character) is listed in the order in which it displays. The system returns the reply for this transaction in one of three ways: If the client is not in the system or the wrong information was entered for the CMI transaction, the ERR000 — CUSTOMER NOT FOUND message displays. If an exact match is found, the Header field has a value of 1980. The system returns the reply from the CMI transaction in the format found under this header. If multiple potential matches are found, the Header field has a value of 1970. The system returns the reply from the CMI transaction in the format found under this header. Note: Pay close attention to the notes within the field descriptions. Some fields are actually arrays that occur multiple times. CMI – CUSTOMER MAINTENANCE INQUIRY REPLY",24012.htm
+PFL,1,,CFM-CUST-TYPE (5),,Optional,1,AN,"Note: If you leave this index blank, it defaults to P.",24015.htm
+PFL,2,,Name,,Dependent,32,AN,"Required if you do not enter a CIF number in index 3. Enter the client's full name or a portion of the last name. You do not need to use punctuation except in these situations: Prefixes/suffixes – If you enter a prefix or suffix you must use a colon after the prefix and a colon before the suffix as shown in the examples below:Dr:Timothy Jack Washington James Somers:Esq Capt:John Smith:Sr First names with two words – If you enter a first name consisting of two words, use the following format:–Sue Ann,,Smith Mary Lou,A,Row Nancy Ann,Margaret,Johnson Last names with two words – If you enter a last name consisting of two words, use the following format:John,,Di Angelo Nancy Ann,W,Mc Donald Chuck,,Van Voorhis If you do not know the client's full name, you can enter a minimum of two characters, followed by a question mark(?).",24015.htm
+PFL,3,,CFM-ACCT-NBR,,Dependent,10,N,Required if you do not enter the client's name in index 2.,24015.htm
+PFL,4,,Portfolio type,,Optional,2,AN,"Code that indicate the portfolio type: ID (individual detail) – Displays the client's accounts and portfolio totals. IS (individual summary) – Displays the client's asset and liability summary totals and portfolio totals. RD (relational detail) – Displays the client's accounts and portfolio totals, as well as related clients and their accounts.Note: Related clients and their accounts include all client-to-client relationship records identified by application code 30 (CFK-APPL-ACCT) if the portfolio relationship access indicator code (CFK-PFL-ACCESS) is set to Y (include in client portfolio). RS (relational summary) – Displays the client's asset and liability summary totals and portfolio totals, as well as related clients and their account totals.Note: If you leave this index blank, it defaults to RS.",24015.htm
+CPR,,TRANSACTION CODE,,,Optional,3,AN,"Use the following transaction codes to access another transaction. The application code you are working with determines which transactions you can access. Note: You must also enter a value in the SELECTED LINE NUMBER field to access some transactions. All Applications You can access the following transactions from any application: Access Indicator Maintenance (AIM) (requires SELECTED LINE NUMBER) Account Profile (APR) (requires SELECTED LINE NUMBER) Alternate Name and/or Address Maintenance (ALT) (requires SELECTED LINE NUMBER) Audio Response PIN Maintenance (PIN) Customer Flag Maintenance (CCM) Customer Detail Inquiry (CIQ) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) Customer-to-Customer Relationship Profile (CRP) Custodial Relationship Inquiry (CRL) (totals only) (requires SELECTED LINE NUMBER) Duplicates Resolver (DUP) External Relationship Inquiry (ERI) (requires SELECTED LINE NUMBER) External Relationship Maintenance (ERM) (requires SELECTED LINE NUMBER) Household Inquiry (HOU) Mail Interest Name and/or Address Maintenance (MI) (requires SELECTED LINE NUMBER) Mark Suspect Customer (MRK) Note/Tickler Menu (NPM) Relationship Maintenance (RLM) (requires SELECTED LINE NUMBER) Seasonal Address Maintenance (SEA) SV, CD, and ND You can access the following transactions from the savings, certificate, and checking applications: Accrued Earnings Inquiry (AIN) Balance Inquiry (BAL) History Inquiry (HIS) Hold Inquiry (HDI)In addition, you can access the Stop Payment Inquiry (SPI) transaction from the checking application. CL, IL , IP, ML, MP, NL, OL, and OP The following MISER transactions can be accessed from the CL, IL , IP, ML, MP, NL, OL, and OP applications: Balance Inquiry (BAL) Credit Reporting Inquiry (CRI) Collateral Inquiry (CTI) Date Inquiry (DT) Amount Due Inquiry (DUE) History Inquiry (HIS) Payoff Inquiry (POF)",24016.htm
+CPR,,SELECTED LINE,,,Required,2,N,Line number that precedes the account you want to select for additional review. Accounts are listed on the lower portion of this screen. The following lines of comments might display next to the SELECTED LINE field: **EXPIRED SEASONAL ADR** (the seasonal address for this customer has expired) **MAIL & EXP SEAS ADR (there is a mailing address and an expired seasonal address assigned to this client) **MAILING ADR PRESENT** (there is a mailing address assigned to this client) **SEAS & MAIL ADR PRESENT** (there is a seasonal address and a mailing address assigned to this client) **SEASONAL ADR PRESENT** (there is a seasonal address assigned to this client) Fields Displayed This transaction displays the fields described below. Notes: Entity Relationships users only. The entity ID (CFM-ENTITY-ID (115)) and the entity officer code (CFM-CEN-OFFICER (117)) are system-filled.,24016.htm
+CPF,1,,CFM-CUST-TYPE,ICF-MM-CUST-TYPE (563),Optional,1,AN,"Note: If you leave this field blank, it defaults to P.",24017.htm
+CPF,2,,NAME,ICF-MM-NAME (562),Optional,32,AN,"Enter the client's full name or a portion of the last name. You do not need to use punctuation except in these situations: Prefixes/suffixes – If you enter a prefix or suffix you must use a colon after the prefix and a colon before the suffix as shown in the examples below:Dr:Timothy Jack Washington James Somers:Esq Capt:John Smith:Sr First names with two words – If you enter a first name consisting of two words, use the following format:–Sue Ann,,Smith Mary Lou,A,Row Nancy Ann,Margaret,Johnson Last names with two words – If you enter a last name consisting of two words, use the following format:John,,Di Angelo Nancy Ann,W,Mc Donald Chuck,,Van Voorhis If you do not know the client's full name, you can enter a minimum of two characters, followed by a question mark(?).",24017.htm
+CPF,3,,CFM-ADDR-KEY,ICF-MM-ADDR-KEY (566),Optional,15,AN,"If you enter less than 15 characters, enter a question mark (?) after the last character.",24017.htm
+CPF,4,,CFM-TAX-ID-NBR,ICF-MM-TAX-ID (560),Optional,9,N,,24017.htm
+CPF,5,,CFK-CIF-NBR,ICF-CIF-NBR (525),Optional,10,N,"Fields Displayed The reply format is fixed. Each field, length and type (digit or character) are listed in the order in which they display. The system returns the reply for this transaction in one of three ways: If the client is not on the system or the wrong information has been entered for the CPF transaction, ERR000 — CUSTOMER NOT FOUND displays. If an exact match is found, the Header field has a value of 1991. The CPF transaction reply returns in the format found under this header. If multiple potential matches are found, the Header field has a value of 1970. The CPF transaction reply returns in the format found under this header.Note: Some fields are actually arrays that occur multiple times. CPF — CUSTOMER PROFILE INQUIRY REPLY",24017.htm
+CRA,1,,x-APPL-CODE,,Required,2,N,"Enter the monetary application code (numeric only). Note: If you leave this field blank, it defaults to 00 (savings).",24018.htm
+CRA,2,,CFM-ACCT-NBR,,Required,12,N,"Enter the appropriate account number. Press XMT. Fields displayed The reply format is fixed. Each field, length and type (digit or character) are listed in the order in which they display. The reply for this transaction can be returned in one of these ways: If the application code entered for Index 1 is not valid, ERR000 — INVALID APPL CODE displays If the account number entered for Index 2 is 0, ERR000 — INVALID ACCT NBR displays If the account number entered for Index 2 is not found, ERR115 — ACCT NOT FOUND displaysERR000 — INVALID RSN-CODE displays under these circumstances: If the host has more than 21 occurrences of last 18 fields before ETX but reason code 1 is not used for the same application code and account number If the MORE indicator does not equal Y, but a number greater than 0 is entered as a reason codeIf an exact match is found, the Header field has a value of 1994. The reply from the Customer Relationship Access Indicator Inquiry (CRA) returns in the format found under this header. Note: Pay close attention to the NOTEs within the field descriptions. Some fields are actually arrays that occur multiple times. CRA — CUSTOMER RELATIONSHIP ACCESS INDICATOR INQUIRY REPLY",24018.htm
+BSV,,ACTION CODE,,,Required,1,AN,"This field is system-filled with U, which indicates the existing information will be updated. To delete existing information, enter spaces. If you enter spaces for all fields, the entire record will be deleted. To exit to the Main Menu without updating existing information, change the value to E (exit to the Main Menu).",24020.htm
+BSV,,BANK SERVICES CIF / NUMBER,CFM-ACCT-NBR,,System-filled,10,N,Customer's CIF number.,24020.htm
+BSV,,NAME,CFM-LINE,,System-filled,40,AN,Customer name entered on the Main Menu.,24020.htm
+BSV,,CODE,CFMSR-SERV-ID {1–25},,System-filled,3,AN,User-defined code indicating the type of bank service.,24020.htm
+BSV,,LONG DESCRIPTION,PSERV-SERV-DESC {1–25},,System-filled,32,AN,User-defined description of the bank services that are being used by the customer. Press XMT.,24020.htm
+DUP,,SELECTED LINE,,,Required,2,N,"Enter the line number that precedes the correct customer's name. Customers are listed on the lower portion of this screen. To list additional information (if it exists), leave this field blank. To exit the Duplicates Resolver screen without selecting a name, enter 99. Note: If a line number is entered, the Link Customer to Account (LK1) screen displays when you transmit.",24027.htm
+DUP,,SEARCHING CUST / TYPE:,,,System-filled,,,Customer type code assigned to the name you entered on the main menu or a preceding screen: P= Person C = Corporation,24027.htm
+DUP,,NAME,,,System-filled,,,Customer name entered on the Main Menu or a preceding screen. Note: The middle initial of the customer displays even if it was not entered previously. Fields displayed,24027.htm
+DUP,,NAME,,,System-filled,,,"This transaction displays the fields described below. Line numbers are listed numerically on the left side of the screen. Use this list when making your selection for the SELECTED LINE field. Each line number is followed by the name, address, and tax ID number of a record similar to the one being researched. Note: The tax ID number will be replaced by the word Employee if this customer is an employee and the user does not have adequate security to view this data. If the last name line is followed by the phrase **PROMPT FOR MORE**, additional records exist. Leave the SELECTED LINE field blank when transmitting to display the additional records. Press XMT. The next screen that displays depends on the value you entered in the SELECTED LINE field. If you entered a line number, the Customer Maintenance (Part 1) (CM1) screen displays. If you left the field blank and additional information exists, the Duplicates Resolver (DUP) screen redisplays, listing the additional information. If you entered 99, the Main Menu displays.",24027.htm
+PIN,,ACTION,,,Required,1,AN,Enter one of the following: U = Update the PIN D = Delete the PIN T = Establish a temporary PIN E = Exit,24028.htm
+PIN,,CIF NUMBER,CFK-CIF-NBR,,System-filled,10,N,Enter the customer's CIF number.,24028.htm
+PIN,,NAME,,,System-filled,,,Customer name entered on the Main Menu.,24028.htm
+PIN,,OLD PIN NUMBER,CFM-AR-PIN-OFFSET,,Optional,6,N,"Enter the customer's old PIN. This entry is used for verification. If the PIN is lost or forgotten, enter 0. For a temporary PIN, leave this index empty.",24028.htm
+PIN,,LAST PIN CHANGE DATE,CFM-AR-LAST-FM,,System-filled,6,N,Date that field CFM-AR-PIN-OFFSET (40) was last file maintained.,24028.htm
+PIN,,NEW PIN NUMBER,CFM-AR-PIN-OFFSET,,Dependent,6,N,Required if the action code is U (update). Enter the customer's new PIN. This number will be used by the customer to access the Electronic Banking interface.,24028.htm
+PIN,,NEW PIN NUMBER / AGAIN,CFM-AR-PIN-OFFSET,,Dependent,6,N,Required if the action code is U (update). Enter the customer's new PIN again. This reentry is required to ensure the PIN was entered without error. The NEW PIN NUMBER field must match the NEW PIN NUMBER AGAIN field.,24028.htm
+PIN,,STATUS,CFM-AR-STATUS,,Required,1,N,Enter a code to indicate the PIN status: 0 = Active PIN 1 = Inquiry only 2 = Inactive PIN Press XMT.,24028.htm
+ENV,1,,Account number,INA-ACCT-NBR (282),Required,12,N,Enter the account number of the customer whose name and address you want to display. Press XMT. Fields displayed: This transaction displays this CIF dataset field: CF-LINE / The primary name and address of this account. It can contain up to five lines.,24031.htm
+FL,1,,CFM-ACCT-NBR,,Required,10,N,,24059.htm
+FL,2,,Record type,,Required,1,AN,Code that indicates the record type: C – Customer master (CFM-). I – Customer identification (CFMID-).,24059.htm
+FL,3,,Field number,,Required,3,AN,Number of the database field you want to change.,24059.htm
+FL,4,,Old value,,Dependent,12,N,Current value stored in the field. This index is not required if the reason code is set to 1.,24059.htm
+FL,5,,New value,,Optional,12,N,New value to store in the field.,24059.htm
+REQ,1,,CFM-ACCT-NBR,ICF-REQ-ACCT-NBR (5876),Required,10,N,Enter the account number.,24060.htm
+REQ,2,,Record type,ICF-REQ-REC-TYPE (5877),Required,1,AN,Enter the value for the dataset you want to access: C = Customer Master (CFM- ) / I = Customer Identification (CFMID- ) / T = CFM Trailer (CFMTR- ),24060.htm
+REQ,3-14,,Database field numbers,ICF-REQ-FLD-NBR(1–12) (5878),Required,3,N,"Enter the field information you want to display by entering one database field number per index. Skip any unused indexes. Press XMT. Fields displayed This transaction displays the field(s) you specified in the indexes. Example: Assume you entered field numbers 5, 6, 7 and 24 (from the Customer Master (CFM-) dataset) in Indexes 3–6. These fields will display: CFM-CUST-TYPE (5) CFM-DT-OPENED (6) CFM-EDUC-LEVEL (7) CFM-SIC-CODE (24)",24060.htm
+HOU,,NEXT TRAN,,,Required,3,N,Enter one of the transaction codes listed below to access another transaction. All applications can access these transactions. Customer Master Inquiry (CIQ) Customer Maintenance Part 1 (CM1) Customer Maintenance Part 2 (CM2) Customer Profile (CPR) Duplicates Resolver (DUP) Main Menu (MM) Seasonal Address Maintenance (SEA)Note: Leave this field blank to display additional information (when it exists). Fields displayed The customer's primary name and address are displayed on the left of the screen. Other information that displays is described below.,24061.htm
+HOU,,NAME,CFM-LINE,,System-filled,,,Names of other primary owners whose accounts have the same household owner.,24061.htm
+CBN,1,,CFM-CUST-TYPE,ICF-MM-CUST-TYPE (563),Optional,1,AN,"Enter the customer type code: P= Person 1 = Person and VIP C = Corporation 6 = Corporation and VIP Note: If you leave this field blank, it defaults to P (person).",24062.htm
+CBN,2,,Name,ICF-MM-NAME (562),Optional,32,AN,"Enter the customer's full name or a portion of the last name. You do not need to use punctuation except in these situations: Prefixes/suffixes — If you enter a prefix or suffix you must use a colon after the prefix and a colon before the suffix as shown in the examples below: Dr:Timothy Jack Washington James Somers:Esq Capt:John Smith:SrFirst names with two words — If you enter a first name consisting of two words, use the following format: Sue Ann,,Smith Mary Lou,A,Row Nancy Ann,Margaret,JohnsonLast names with two words — If you enter a last name consisting of two words, use the following format: John,,Di Angelo Nancy Ann,W,Mc Donald Chuck,,Van Voorhis If you do not know the customer's full name, you can enter a minimum of two characters, followed by a question mark(?).",24062.htm
+CBN,3,,CFM-TAX-ID-NBR,ICF-MM-TAX-ID (560),Optional,9,N,Enter the customer's tax identification or social security number.,24062.htm
+CBN,4,,CFM-ACCT-NBR,ICF-CIF-NBR (525),Optional,10,N,Enter the customer's CIF number.,24062.htm
+CBN,5,,CFM-HOUSEHOLD-NBR,ICF-MM-HOUSEHOLD-NBR (561),Optional,10,N,"Enter the customer's household number. Press XMT. Fields displayed The reply format is fixed. Each field, length, and type (digit or character) are listed in the order in which they display. The reply for this transaction can be returned in one of two ways: If the customer is not on the system or the wrong information has been entered for the CFC transaction, ERR000 — CUSTOMER NOT FOUND displays If a correct match is made for this transaction, the reply is formatted as in the chart belowNote: Pay close attention to the NOTEs within the field descriptions. Some fields are actually arrays that occur multiple times. CBN — HOUSEHOLD PROFILE INQUIRY REPLY",24062.htm
+IRS,1,ACTION,,ICF-ACTION (527),Required,1,N,Action code: B – Return to the Duplicates Resolver (DUP) screen. D – Delete the customer record from the system. E – Exit to Main Menu.,24073.htm
+IRS,2,CIF NUMBER,CFM-ACCT-NBR or IRS-ACCT-NBR,ICF-CIF-NBR (525),System-filled,10,N,,24073.htm
+IRS,3,NAME 1,IRS-LINE{1},ICF-IRS-NA-LINE(01) (5844),Required,40,AN,,24073.htm
+IRS,4,NAME 2,IRS-LINE{2},ICF-IRS-NA-LINE(02) (5844),Optional,40,AN,,24073.htm
+IRS,5,CUSTOMER TYPE,CFM-CUST-TYPE or IRS-CUST-TYPE,ICF-IRS-CUST-TYPE (5849),Optional,1,AN,,24073.htm
+IRS,6,TAX ID NUMBER,CFM-TAX-ID-NBR or IRS-TAX-ID-NBR,ICF-IRS-TAX-ID-NBR (5852),Required,9,N,,24073.htm
+IRS,7,TYPE,CFM-TAX-ID-TYPE or IRS-TAX-ID-TYPE,ICF-IRS-TAX-ID-TYPE (5856),Required,1,AN,,24073.htm
+IRS,8,CERT STATUS,Certification status,ICF-IRS-TAX-ID-STATUS (5850),Optional,1,AN,"Code that indicates whether the tax ID number is certified: Blank – There is no TAX ID NUMBER or TYPE, or no TAX ID NUMBER and A (applied for) for TYPE. C – Certified. /",24073.htm
+IRS,9,CERTIFY TYPE,CFM-CERT-TYPE or IRS-CERT-TYPE,ICF-IRS-CERT-TYPE (5855),Optional,1,AN,,24073.htm
+IRS,10,COUNTRY OF / RESIDENCE,CFM-RES-CNTRY-ABR or IRS-RES-CNTRY-ABR,ICF-IRS-RES-CNTRY-ABR (5851),Dependent,2,AN,,24073.htm
+IRS,11,CERTIFY DATE,CFM-CERT-DT or IRS-CERT-DT,ICF-IRS-CERT-DT (5853),Dependent,6,N,,24073.htm
+IRS,12,CERTIFY THRU DATE,CFM-CERT-THRU-DT or IRS-CERT-THRU-DT,ICF-IRS-CERT-THRU-DT (5854),Dependent,6,N,,24073.htm
+IRS,13,LOB TREATY CATEGORY,CFM-CERT-LOB-CAT (156) or IRS-CERT-LOB-CAT (27),ICF-CERT-LOB-CAT (8700),Dependent,2,N,,24073.htm
+ITR,1,,IRSR-TAX-ID (41),ITR-IRSR-TAX-ID (8157),Required,9,N,,116207.htm
+ITR,2,,IRSR-TAX-ID-TYPE (42),ITR-IRSR-TAX-ID-TYPE (8158),Required,2,N,,116207.htm
+ITR,3,,IRSR-TAX-YEAR (43),ITR-IRSR-TAX-YEAR (8159),Required,4,N,,116207.htm
+ITR,4,,IRSR-FORM-TYPE (7),ITR-IRSR-FORM-TYPE (8160),Optional,2,N,,116207.htm
+LK1,1,,,ICF-ACTION (527),Required,1,AN,"System-filled with U, which indicates the existing information will be updated. To exit to the main menu without updating existing information, set this field to E (Exit to the Main Menu).",24075.htm
+LK1,2,,,ICF-APPL-CODE (523),Required,2,N,"Application code of the account. To link beneficial owners to an account, set this index to 30.",24075.htm
+LK1,3,,x-ACCT-NBR or x-PLAN-NBR,ICF-ACCT-NBR (524),Required,12,N,"Client's account number. For regulated plan accounts, enter the plan number.",24075.htm
+LK1,4,,B-NBR or SB-SP-BENF-NBR,ICF-BENEF-NBR (6527),System-filled,2,N,For regulated plan accounts with application code 96 (beneficiary) or 98 (successor beneficiary).,24075.htm
+LK1,5,,CFK-AUX-NBR (19),ICF-BENEF-NBR (6528),System-filled,2,N,"For regulated plan accounts with application code 98 (successor beneficiary), this is the successor beneficiary number (SB-NBR).",24075.htm
+LK1,6,,,ICF-CIF-NBR (525),Required,10,N,"CIF number of the account. For beneficial owner accounts, enter the CIF number of the beneficial owner.",24075.htm
+LK1,7,,CFK-REL-CODE (50),ICF-REL-CODE (577),Required,3,AN,,24075.htm
+LK1,8,,,ICF-TAX-ID-IND (588),Required,1,AN,Set this field to X if the tax ID number and name for this account are used for tax reporting.,24075.htm
+LK1,9,,,ICF-ACK-LTR-OVR (6773),Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, set this field to X.",24075.htm
+LK1,10,,CFK-ATM-ACCESS (1),ICF-ATM-ACCESS (5402),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,11,,CFK-AUDIO-ACCESS (2),ICF-VRU-ACCESS (5403),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,12,,CFK-DC-ACCESS (5),ICF-DBC-ACCESS (5404),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,13,,CFK-HB-ACCESS (12),ICF-HBK-ACCESS (5405),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,14,,CFK-CIB-ACCESS (3),ICF-CIB-ACCESS (5406),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,15,,CFK-RIB-ACCESS (17),ICF-RIB-ACCESS (5407),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,16,,CFK-CUST-ACCESS (4),ICF-CST-ACCESS (5408),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,17,,CFK-EOD-ACCESS (6),ICF-EOD-ACCESS (5409),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,18,,CFK-PFL-ACCESS (14),ICF-PFL-ACCESS (5410),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,19,,CFK-PRC-ACCESS (15),ICF-PRC-ACCESS (5411),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,20,,CFK-LSB-ACCESS (13),ICF-LSB-ACCESS (5518),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,21,,CFK-PRF-ACCESS (16),ICF-PRF-ACCESS (5526),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,22,,CFK-CEN-ACCESS (21),ICF-CEN-ACCESS (6958),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,23,,CFK-RWD-ACCESS (54),ICF-RWD-ACCESS (7235),Dependent,1,AN,Valid and required only when the relationship code (CFK-REL-CODE (50)) is set to AIR. Note: All other relationship codes are populated from the relationship code parameters (PREL-).,24075.htm
+LK1,24,,,ICF-NEXT-CUST-TYPE (581),System-filled,1,AN,Code that indicates whether to add another client: N – Do not add another client.,24075.htm
+LK1,25,,,ICF-UPDT-CUST-REC (7324),System-filled,1,AN,"Code that indicates whether you want to transfer to the Customer Maintenance (CM1) transaction: N – Do not transfer to the CM1 transaction. (Default) Note: If the CFM-CERT-TYPE field is greater than 0, FRN (foreign) displays on these screens to the left of the tax ID number. In addition, if the non-resident alien status is non-certified, NC (non-certified) displays to the right of the tax ID number.",24075.htm
+LK1,26,,CFK-OWN-PERCENT (56),ICF-OWN-PERCENT (7324),Optional,"7,4",N,"For beneficial owner accounts, enter the beneficial owner's percentage of ownership in the entity. For example, enter 0500000 if the beneficial owner owns 50% of the entity.",24075.htm
+LK1,27,,CFK-OWN-AMOUNT (55),ICF-OWN-AMOUNT (7325),Optional,"10,0",N,,24075.htm
+LK1,28,,CFK-CMB-ACCESS (24),ICF-CMB-ACCESS (5406),Dependent,1,AN,Required if index 7 is set to AIR.,24075.htm
+LK1,29,,CFK-RMB-ACCESS (25),ICF-RMB-ACCESS (5407),Dependent,1,AN,Required if index 7 is set to AIR.,24075.htm
+LK1,30,,CFK-CVB-STATUS (26),ICF-LK-CVB-STATUS (8086),Optional,2,N,,24075.htm
+LK1,31,,CFK-CVB-VER-SRC (27),ICF-LK-CVB-VER-SRC (8087),Optional,2,N,,24075.htm
+LK1,32,,CFK-CVB-VER-DT (28),ICF-LK-CVB-VER-DT (8088),Optional,8,N,,24075.htm
+LK1,33,,CFK-OWNER-CERT-DT (29),ICF-OWN-CERT-DT (8741),Dependent,6,N,,24075.htm
+LK1,34,,ACCTI-TITLE,ICF-OWN-TITLE (8724),Dependent,70,AN,,24075.htm
+LSM,,Action,,,Required,1,AN,"System-filled with an action code of U, which indicates the existing information will be updated. This field can be changed to any of these values:",24076.htm
+LSM,,LINE CD,CFM-LINE-CD,,Required,1,AN,Enter the code indicating the line you are overlaying when performing file maintenance on old data:,24076.htm
+LSM,,NAME AND/OR ADDRESS,,,Required,40,AN,"Enter the correct name and/or address. Punctuation is not required. Note: The system edits for proper two-digit alpha state codes and appropriate ZIP code information. For example, if you enter FLA for Florida, you will receive an error message because the system requires two- digit state codes. You will also be prompted if the ZIP code is incorrect for the state. Only five lines of data can be entered. If the address is foreign, the country name must be on the last line by itself. Keep that in mind when selecting five lines of data. The residential/business name and address display on the lower left of the screen.",24076.htm
+LSM,,DELIVERY,CFM-DELIVERY-ADDR (95),,Optional,40,AN,Enter the delivery address. This is where the mail will be delivered.,24076.htm
+LSM,,CITY,CFM-CITY (64),,Optional,28,AN,Enter the city for the address.,24076.htm
+LSM,,STATE,CFM-STATE (65),,Optional,2,AN,Enter the state code or Canadian province code for the address.,24076.htm
+LSM,,ZIP,CFM-ZIP-CODE (110),,Optional,10,AN,Enter the ZIP code for the address.,24076.htm
+LSM,,COUNTRY,CFM-COUNTRY (66),,Dependent,25,AN,"Required if the address is in a foreign country. Enter the foreign country for the address, in uppercase letters.",24076.htm
+LSM,,FOREIGN OVERRIDE,,,Dependent,1,AN,"Required if the address is in a foreign country. If the address is foreign, enter F in the box. If the address is American, leave this box blank.",24076.htm
+LSM,,LETTER OVERRIDE,,,Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the box.",24076.htm
+LSM,,DATE LAST ADDR,CFM-DT-LAST-ADDR,,System-filled,6,N,Date the customer and/or account address was last changed as defined by the application code (CFM-APPL-CODE).,24076.htm
+LSM,,DATE LAST FM,CFM-DT-LAST-FM,,System-filled,6,N,Date the account was last file maintained. Press XMT. You will return to the Main Menu.,24076.htm
+MI,,ACTION,Action code,ICF-ACTION (527),Required,1,AN,"System-filled with an action code of U, which indicates the existing information will be updated. This field can be changed to any of these values:",24077.htm
+MI,,LINE CD,CFM-LINE-CD,,Required,1,AN,Enter the code indicating the line you are overlaying when performing file maintenance on old data:,24077.htm
+MI,,NAME AND/OR ADDRESS,,,Required,40,AN,"Enter the correct name and/or address. Punctuation is not required. Note: The system edits for proper two-digit alpha state codes and appropriate ZIP code information. For example, if you enter FLA for Florida, you will receive an error message because the system requires two- digit state codes. You will also be prompted if the ZIP code is incorrect for the state. Only five lines of data can be entered. If the address is foreign, the country name must be on the last line by itself. Keep that in mind when selecting five lines of data. The residential/business name and address display in the lower left of the screen.",24077.htm
+MI,,DELIVERY,CFM-DELIVERY-ADDR (95),,Optional,40,AN,Enter the delivery address. This is where the mail will be delivered.,24077.htm
+MI,,CITY,CFM-CITY (64),,Optional,28,AN,Enter the city for the address.,24077.htm
+MI,,STATE,CFM-STATE (65),,Optional,2,AN,Enter the state code or Canadian province code for the address.,24077.htm
+MI,,ZIP,CFM-ZIP-CODE (110),,Optional,10,AN,Enter the ZIP code for the address.,24077.htm
+MI,,COUNTRY,CFM-COUNTRY (66),,Dependent,25,AN,"Required if the address is in a foreign country. Enter the foreign country for the address, in uppercase letters.",24077.htm
+MI,,FOREIGN OVERRIDE,,,Dependent,1,AN,"Required if the address is in a foreign country. If the address is foreign, enter F in the box. If the address is American, leave this box blank.",24077.htm
+MI,,LETTER OVERRIDE,,,Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the box.",24077.htm
+MI,,DATE LAST ADDR,CFM-DT-LAST-ADDR,,System-filled,6,N,Date the customer and/or account address was last changed as defined by the application code (CFM-APPL- CODE).,24077.htm
+MI,,DATE LAST FM,CFM-DT-LAST-FM,,System-filled,6,N,Date the account was last file maintained. Press XMT. You will return to the Main Menu.,24077.htm
+MLQ,,APPLICATION,CFMLB-APPL-CODE,,Required,2,N,Enter the application code on the Main Menu: 00 - Savings 02 - Certificates 10 - Checking 45 - Line of Credit 50 - Mortgage Loan 51 - Installment Loan 52 - Other Loan 53 - Commercial Loan,24078.htm
+MLQ,,ACCOUNT,CFMLB-ACCT-NBR,,Required,12,N,Enter the account number on the Main Menu.,24078.htm
+MLQ,,TYPE,CFMLB-TYPE,,Required,2,N,Enter the type of label record to be displayed: 0 or blank = All 1 = General purpose mailing label 2 = Mail interest mailing label 3 = Special regulated plan mailing label,24078.htm
+MLQ,,Beginning date,CFMLB-DT,,Required,6,N,Enter the start date for the history records to be displayed. Blank will display all.,24078.htm
+MLQ,,Ending date,CFMLB-DT,,Required,6,N,Enter the end date for the history records to be displayed. Blank will display all from the beginning date. Press XMT.,24078.htm
+MRK,,ACTION,,,Required,1,AN,"This field is system-filled with U, indicating the existing information will be updated. To exit to the main menu without updating existing information, change the value to E (Exit to the Main Menu).",24080.htm
+RLM,,ACTION,,ICF-ACTION (527),Required,1,AN,"This field is system-filled with U, indicating the existing information will be updated.",23899.htm
+RLM,,APPLICATION CODE,,ICF-APPL-CODE (523),Required,2,N,"Application code of the account. For beneficial owner accounts, set this index to 30.",23899.htm
+RLM,,ACCOUNT NUMBER,x-ACCT-NBR or x-PLAN-NBR,,Required,12,AN,"Client's application code and account number. For regulated plan accounts, enter the plan number.",23899.htm
+RLM,,BENE#,,ICF-BENEF-NBR (6527),System-filled,2,N,"For regulated plan accounts with application code 96 (beneficiary) or 98 (successor beneficiary), this is the beneficiary number (B-NBR or SB-SP-BENF-NBR).",23899.htm
+RLM,,SB#,CFK-AUX-NBR (19),ICF-BENEF-NBR (6528),,2,N,"For regulated plan accounts with application code 98 (successor beneficiary), this is the successor beneficiary number (SB-NBR).",23899.htm
+RLM,,LETTER OVERRIDE,,ICF-ACK-LTR-OVR (6528),Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, set this field to X.",23899.htm
+RLM,,REL,CFK-REL-CODE (50),ICF-REL-CODE (599),Required,3,AN,This field occurs 11 times.,23899.htm
+RLM,,MAIL SEQ,CFK-SEQ (51),ICF-RM-MAIL-SEQ(602),Optional,2,N,This field occurs 11 times.,23899.htm
+RLM,,TAX SEL,CFK-TAX-ID-IND (52),ICF-RM-TAX-ID-IND (601),Required,1,AN,"This field occurs 11 times. Set this field to X if this client's tax identification (ID) number is used for tax reporting. You can only designate one Tax Sel for each account. Note: If you indicate that this person's tax ID number is used for tax reporting and a different tax ID number exists in the account record, the system replaces the number in the account record with this person's tax ID number.",23899.htm
+RLM,,CIF NUMBER,,ICF-RM-CIF-NBR (4347),Optional,10,N,"This field occurs 11 times. For beneficial owner accounts, enter the CIF number of the beneficial owner.",23899.htm
+RLM,,OWNERSHIP PERCENTAGE,CFK-OWN-PERCENT (56),ICF-RM-OWN-PERCENT (7326),Optional,3,N,This field occurs 11 times.,23899.htm
+RLM,,OWNERSHIP AMOUNT,CFK-OWN-AMOUNT (55),ICF-RM-OWN-AMOUNT{01} (7327),Optional,"10,0",N,This field occurs 11 times.,23899.htm
+RLM,,COVERED BORROWER STATUS,CFK-CVB-STATUS (26),ICF-RM-CVB-STATUS (8083),Optional,1,N,This field occurs 11 times.,23899.htm
+RLM,,COVERED BORROWER VERIFICATION SOURCE,CFK-CVB-VER-SRC (27),ICF-RM-CVB-VER-SRC (8084),Optional,1,N,This field occurs 11 times.,23899.htm
+RLM,,COVERED BORROWER VERIFICATION DATE,CFK-CVB-VER-DT (28),ICF-RM-CVB-VER-DT (8085),Optional,8,N,This field occurs 11 times.,23899.htm
+RLM,,BENEFICIAL OWNER CERTIFICATION DATE,CFK-OWNER-CERT-DT (29),ICF-RM-OWN-C-DT (8743),Optional,6,N,This field occurs 11 times.,23899.htm
+MSS,1,,Action code,IM-ACTION (1288),Required,1,AN,Enter one of these codes: D = Delete record U = Update existing information E = Exit to the Main Menu,78352.htm
+MSS,2,,ND-MS-ACCT-NBR,IM-RP-ACCT-NBR (7514),Required,12,N,Enter the account number for the master checking account.,78352.htm
+MSS,3,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-1 (7515),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,4,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-2 (7516),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,5,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-3 (7517),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,6,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-4 (7518),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,7,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-5 (7519),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,8,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-6 (7520),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,9,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-7 (7521),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,10,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-8 (7522),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,11,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-9 (7523),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10).",78352.htm
+MSS,12,,Subordinate account number,IM-MSS-SUB-ACCT-NBR-10 (7524),Optional,14,N,"Enter the subordinate application code and account number, either savings (application code 00) or checking (application code 10). Press XMT.",78352.htm
+MSI,1,,ND-MS-ACCT-NBR,IM-RP-ACCT-NBR (7514),Required,12,N,Enter the account number of the master checking account.,78379.htm
+SEA,1,,,ICF-ACTION (527),Required,1,AN,Action code: D – Delete. E – Exit to the main menu.,24096.htm
+SEA,2,,CFK-CIF-NBR,ICF-CIF-NBR (525),System-filled,10,N,,24096.htm
+SEA,3,,CFM-SEA-START (20),ICF-SEA-START (549),Required,6,N,,24096.htm
+SEA,4,,CFM-SEA-STOP (21),ICF-SEA-STOP (550),Required,6,N,,24096.htm
+SEA,5,,CFM-SEA-USE (22),ICF-SEA-USE (551),Required,1,AN,"Note: If you enter P, both the START DATE and STOP DATE systematically advance one year when the STOP DATE is reached.",24096.htm
+SEA,6,,CFM-INFO-ATTN (107),ICF-ALT-INFO-ATTN (7061),Optional,40,AN,"Note: The system edits for the proper two-character, alpha state code and an appropriate ZIP code. For example, if you enter FLA for Florida, the system displays an error message because the system requires the two-digit state code FL.",24096.htm
+SEA,7,,CFM-ADDITION-ADDR (96),ICF-ALT-ADDITION-ADDR (7062),Optional,40,AN,,24096.htm
+SEA,8,,CFM-DELIVERY-ADDR (95),ICF-ALT-DELIVERY-ADDR (7063),Optional,40,AN,,24096.htm
+SEA,9,,CFM-CITY (64),ICF-ALT-CITY (7064),Dependent,28,AN,Required for seasonal domestic addresses.,24096.htm
+SEA,10,,CFM-STATE (65),ICF-ALT-STATE (7065),Dependent,2,AN,Required for seasonal domestic addresses.,24096.htm
+SEA,11,,CFM-ZIP-CODE (110),ICF-ALT-ZIP-CODE (7066),Dependent,10,AN,Required for seasonal domestic addresses.,24096.htm
+SEA,12,,CFM-COUNTRY (66),ICF-ALT-COUNTRY (7067),Dependent,25,AN,Required if the seasonal address is in a foreign country.,24096.htm
+SEA,13,,,ICF-ALT-FOREIGN-OVR (554),Dependent,1,AN,"Required if the seasonal address is in a foreign country. Enter F if this is a foreign seasonal address; otherwise, leave this index blank.",24096.htm
+SEA,14,,,ICF-ACK-LTR-OVR (6773),Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the box.",24096.htm
+SEA,15,,CFM-HOME-PHONE (9),ICF-SEA-HOME-PHONE (552),Optional,10,N,,24096.htm
+SEA,16,,CFM-BUS-PHONE (2),ICF-SEA-BUS-PHONE (553),Optional,10,N,,24096.htm
+SEA,17,,CFM-BUS-PHONE-EXT (49),ICF-SEA-BUS-PHONE-EXT (5401),Optional,6,N,,24096.htm
+SEA,18,,CFMTR-CONTACT-ST (57),ICF-SEA-CONT-ST (8754),Optional,4,N,,24096.htm
+SEA,19,,CFMTR-CONTACT-END (53),ICF-SEA-CONT-END (8755),Optional,4,N,,24096.htm
+SEA,20,,CFMTR-TIME-ZONE (68),ICF-SEA-TM-ZONE (8756),Optional,2,N,,24096.htm
+SEA,21,,CFMTR-BPH-C-R-ST (52),ICF-SEA-BPH-C-R-ST (8757),Optional,2,N,,24096.htm
+SEA,22,,CFMTR-BPH-TYPE (54),ICF-SEA-BPH-TYPE (8758),Optional,2,N,,24096.htm
+SEA,23,,CFMTR-HPH-C-R-ST (64),ICF-SEA-HPH-C-R-ST (8759),Optional,2,N,,24096.htm
+SEA,24,,CFMTR-HPH-TYPE (66),ICF-SEA-HPH-TYPE (8760),Optional,2,N,,24096.htm
+SEA,25,,CFM-DT-LAST-ADDR (58),,System-filled,6,N,,24096.htm
+SEA,,INdex 26,CFM-DT-LAST-FM (35),,System-filled,6,N,,24096.htm
+SRI,1,,SOR-APPL-CODE (2),ISRI-APPL-CODE (6066),Required,2,N,Enter the code indicating the account application:,24099.htm
+SRI,2,,SOR-ACCT-NBR (3) or R-PLAN-NBR (297),ISRI-ACCT-NBR (6067),Required,12,N,"Enter the state of residence account number assigned by your institution that uniquely identifies the account. For regulated plan accounts (application code 09), enter the regulated plan number.",24099.htm
+SRI,3,,SOR-YTD-YR (4),ISRI-IRS-RPT-YEAR (6068),Required,2,N,"Enter the last two digits of the year in which the interest paid is applicable. For example, 09 indicates 2009. Note: You can enter either the current year or prior year.",24099.htm
+SRI,4,,SOR-SOR-NBR (5),ISRI-STATE-RES (6069),Optional,2,N,Enter the state of residence state code.,24099.htm
+SRI,5,,SOR-BENF-NBR (8),ISRI-BEN-NBR (6072),Dependent,2,N,Required if the application code is regulated plan (SOR-APPL-CODE (2) = 09) and you want to inquire on the beneficiary (B-) record. Enter the beneficiary number (B-NBR).,24099.htm
+SRI,6,,SOR-DC-CODE (9),ISRI-CON-DIST-CODE (6073),Dependent,3,N,"Required if the application code is regulated plan (SOR-APPL-CODE (2) = 09) and you want to inquire on a specific distribution/contribution code. Enter the distribution/contribution code. Press XMT. Fields displayed This transaction displays these State of Residence Tax Trailer (SOR-) dataset fields: SOR-1099-CORR (13) or SOR-5498-CORR (14) / State of residence correction flag; displays based on which field is greater than 0. SOR-AMOUNT (10) / State of residence interest or distribution/contribution amount. SOR-FW-AMT (11) / State of residence federal withholding amount. SOR-PENALTY (20) / State of residence penalty amount. SOR-SW-AMT (12) / State of residence state withholding amount.Note: If information is not available for the system-maintained code indicating the tax payer's state of residence (x-SOR-CD equals 0), warning message WRN000 NO SOR RECORD FOUND displays.",24099.htm
+SRM,1,,Action code,ISRM-ACTION (6011),Required,1,AN,Enter the action code:,24100.htm
+SRM,2,,SOR-APPL-CODE (2),ISRM-APPL-CODE (6012),Required,2,N,Enter the code indicating the account application:,24100.htm
+SRM,3,,SOR-ACCT-NBR (3) or R-PLAN-NBR (297),ISRM-ACCT-NBR (6013),Required,12,N,"Enter the state of residence account number assigned by your institution that uniquely identifies the account. For regulated plan accounts (application code 09), enter the regulated plan number.",24100.htm
+SRM,4,,SOR-YTD-YR (4),ISRM-RPT-YEAR (6014),Required,2,N,Enter the last two digits of the year in which the interest paid is applicable. Example: 10 indicates 2010.,24100.htm
+SRM,5,,SOR-SOR-NBR (5),ISRM-STATE-RES (6015),Required,2,N,Enter the state of residence state code.,24100.htm
+SRM,6,,SOR-BENF-NBR (8),ISRM-BEN-NBR (6018),Dependent,2,N,Required if the application code is regulated plan (SOR-APPL-CODE (2) = 09) and you are changing the beneficiary (B-) record. Enter the beneficiary number (B-NBR).,24100.htm
+SRM,7,,SOR-DC-CODE (9),ISRM-CON-DIST-CD (6019),Dependent,2,N,Required if the application code is regulated plan (SOR-APPL-CODE (2) = 09). Enter the distribution/contribution code.,24100.htm
+SRM,8,,SOR-AMOUNT (10),ISRM-CON-DIST-AMT (6020),Required,"12,2",N,"Enter the state of residence interest or distribution/contribution amount. Note: If the amount is not changing, you still must enter the old amount.",24100.htm
+SRM,9,,SOR-FW-AMT (11),ISRM-FW-AMT (6021),Dependent,"12,2",N,"Required if a federal withholding amount exists. Enter the state of residence federal withholding amount. Note: If the amount is not changing, you still must enter the old amount.",24100.htm
+SRM,10,,SOR-SW-AMT (12),ISRM-SW-AMT (6022),Dependent,"12,2",N,"Required if a state withholding amount exists. Enter the state of residence state withholding amount. Note: If the amount is not changing, you still must enter the old amount.",24100.htm
+SRM,11,,SOR-PENALTY (20),ISRM-PW-AMT (6316),Dependent,"12,2",N,"Required if a penalty amount exists. Enter the state of residence penalty amount. Note: If the amount is not changing, you still must enter the old amount.",24100.htm
+SRM,12,,CJAR-YTD-MATCH (21),ISRM-CJAR-AMT (8244),Dependent,"12,2",N,For Change Jar users only. Required if a year-to-date match amount exists. Enter the Change Jar year-to-date match. Press XMT.,24100.htm
+SDI,,SELECTED LINE,,,Optional,2,N,Selected line field entries,24101.htm
+SDI,,ACCOUNT NUMBER,CFK-APPL-ACCT,,System-filled,14,N,"Application code and account number of the checking account. Press XMT. Fields displayed Line numbers are listed in numerical order on the left side of the screen. Use this list when making your selection for the SELECTED LINE field. Fields shown for each statement destination include: Statement destination name Relationship code (CFK-REL-CODE; SCP = statement copy) Statement disposition code (CFK-REL-NBR) CIF account number Alphanumeric description of the statement disposition code value If the last line of information is followed by the phrase **PROMPT FOR MORE**, additional statement destination records exist. To display the next screen of records, leave the SELECTED LINE field blank when transmitting.",24101.htm
+SDM,,ACTION,,,Required,1,AN,"This field is system-filled with U. To change it, enter one of these values:",24102.htm
+SDM,,ACCOUNT NUMBER,CFK-APPL-ACCT,,System-filled,12,N,Application code and account number of the checking account.,24102.htm
+SDM,,CIF NBR,CFM-APPL-CODE and CFK-CIF-NBR,,System-filled,10,N,Application code (always 34) and CIF number for the statement destination.,24102.htm
+SDM,,STATEMENT / DISPOSITION CODE,CFK-REL-NBR,,Required,1,N,Enter the code identifying the type of statement (cycle or snapshot) and delivery method (print or fax) for the destination name and address: 0 = Print cycle; print snapshot / 1 = Print cycle; fax snapshot / 2 = Print cycle; do not print or fax a snapshot / 3 = Do not print cycle; print snapshot / 4 = Do not print cycle; fax snapshot / 9 = Do not print cycle; do not print or fax a snapshot,24102.htm
+SDM,,LINE CD,CFM-LINE-CD,,Required,1,AN,Enter the code indicating the line you are overlaying when performing file maintenance on old data:,24102.htm
+SDM,,STATEMENT / DESTINATION NAME / & ADDRESS,,,Required,40,AN,"Enter the correct name and/or address. Punctuation is not required. Note: The system edits for proper two-digit alpha state codes and appropriate ZIP code information. For example, if you enter FLA for Florida, you will receive an error message because the system requires two-digit state codes. You will also be prompted if the ZIP code is incorrect for the state. Only five lines of data can be entered. If the address is foreign, the country name must be on the last line by itself. Keep that in mind when selecting five lines of data.",24102.htm
+SDM,,DELIVERY,CFM-DELIVERY-ADDR (95),,Optional,40,AN,Enter the delivery address. This is where the mail will be delivered.,24102.htm
+SDM,,CITY,CFM-CITY (64),,Optional,28,AN,Enter the city for the address.,24102.htm
+SDM,,STATE,CFM-STATE (65),,Optional,2,AN,Enter the state code or Canadian province code for the address.,24102.htm
+SDM,,ZIP,CFM-ZIP-CODE (110),,Optional,10,AN,Enter the ZIP code for the address.,24102.htm
+SDM,,COUNTRY,CFM-COUNTRY (66),,Dependent,25,AN,"Required if the address is in a foreign country. Enter the foreign country for the address, in uppercase letters.",24102.htm
+SDM,,FOREIGN OVERRIDE,,,Dependent,1,AN,"Required if the address is in a foreign country. If the address is foreign, enter F in the box. If the address is American, leave this box blank.",24102.htm
+SDM,,LETTER OVERRIDE,,,Optional,1,AN,"If you do not want to print a name and/or address change acknowledgment letter, enter X in the box.",24102.htm
+SDM,,FAX NUMBER,CFM-MISC-ID,,Dependent,15,AN,Required if the STATEMENT DISPOSITION CODE = 1 or 4. Enter the telephone number for facsimile transmission.,24102.htm
+SDM,,FAX START TIME,CFM-SMSA-NBR,,Optional,4,N,"Enter the starting time, in HHMM format, for sending the facsimile if you want to delay transmission.",24102.htm
+SDM,,DATE LAST ADDR,CFM-DT-LAST-ADDR,,System-filled,6,N,Date the customer and/or account address was last changed as defined by the application code (CFM-APPL-CODE).,24102.htm
+SDM,,DATE LAST FM,CFM-DT-LAST-FM,,System-filled,5,N,System-maintained date the record was last file maintained. This field cannot be changed. Press XMT.,24102.htm
+TIN,1,,CFM-TAX-ID-NBR (28),INA-TAX-ID-NBR (2476),Required,9,N,Client’s tax identification (ID) number.,24103.htm
+TIN,2,,CFM-TAX-ID-TYPE (29),INA-TAX-ID-TYPE (8089),Required,2,N,"Client's tax ID type. Fields Displayed The current mailing name and address associated with the first account in the reply always displays. The mailing name and address is primary, seasonal, or alternate as applicable. Reason code 0 displays related account information and year-to-date tax form information. If there is more than one screen of information in the reply, use reason code 1 to display additional pages. Reason code 2 displays related account information and previous year-to-date tax form information. Information displays for the following types of accounts:Savings and certificate accounts. Regulated plan accounts. Checking accounts. Bond/Coupon accounts. Loan accounts. Loan-in-process accounts. Line of credit accounts. Line (commercial loan). For bond or coupon accounts (application code MS): AP – Application code (20). ACCT – Account number (BND-ACCT- NBR). KS – Status (BND-STATUS (9)). AT – Account type (BND-TYPE (16)). BALANCEFor application code CF, the amount of interest paid when the bond was redeemed (BND-TRAN-AMT (14)). For application code MS, the calendar date the Promotion or Currency Record Setup (BDS) transaction was performed (BND-TRADE-DATE (13)). Note: No tax information displays for bond, stock, and coupon records. To display this information, use the Bonds/Coupons Redeemed Tax ID Inquiry (BDI). For savings and certificate accounts (application codes SV and CD): AP – Application code (S-APPL-CODE 00 or 02). ACCT – Account number (S-ACCT-NBR). KS – Keogh/IRA code (S-KEOGH-IRA-CODE (24)) and account status (S-STATUS (47)). AT – Account type (S-ACCT-TYPE (2)). BALANCE – Account balance (S-ACCT-BAL (1)).This tax information displays, depending on the reason code (0 for current year-to-date tax information or 2 for previous year-to-date tax information) INT – Interest (S-YTD-INT (53) or S-PREV-YTD-INT (60)) reported on form:1099-INT as interest income (interest paid to the client). 1042-S under gross income paid if the account holder is a resident of Canada (the S-COUNTRY (276) field is set to CA). PNLTY/ESCINT – Penalty (S-YTD-PENALTY (54) or S-PREV-YTD-PEN (61)) reported on form:1099-INT as early withdrawal penalty.Note: For certificate accounts only, reported as penalties paid by the client for early withdrawal. 1099-OID, for certificate accounts only, as original issue discount and early withdrawal penalty. WITHHOLDING – Amount of federal withholding (total of the S-FW-YTD (125) or S-FW-PREV-YTD (126) and/or the S-FATCA-TAX-YTD (562) or S-FATCA-TAX-PYTD (561) amounts) reported on Form 1099-INT.1099-INT as federal income tax withheld. 1042-S under gross income paid if the account holder is a resident of Canada (the S-COUNTRY (276) field is set to CA). 1099-OID, for certificate accounts only, if an original issue discount. TT – Tax ID type specified in the account record (CFM-TAX-ID-TYPE (29)). INFO – Information varies:",24103.htm
+UCC,,ACCT TITLED,,,System-filled,,,"Client's first name line if this transaction was accessed with the Main Menu (MM) screen using transaction number 30. If this transaction was accessed directly, this index is blank.",24105.htm
+UCC,,TAX ID #,CFM-TAX-ID-NBR,,System-filled,9,N,"If this transaction was accessed directly, this index is blank.",24105.htm
+UCC,1,CIF #,CFM-ACCT-NBR,,Optional,12,N,,24105.htm
+UCC,2,ACCOUNT,CFM-APPL-CODE,,Dependent,2,N,Required if changing only one account.,24105.htm
+UCC,3,ACCOUNT,CFM-ACCT-NBR,,Dependent,12,N,Required if changing only one account.,24105.htm
+UCC,4,ACTION,,,Required,1,AN,"Enter an action code: A – Update only one account.Note: Index 2 and 3 are required to use this value. If you enter 48 (Custodial Master) for the application code, the dormant date on the recredit account and all its subordinate accounts will be updated. The date of last file maintenance (CAM-DT-LAST-FM (11) or CAT-DT-LAST-FM (14)) will also be updated to either the transaction date or the date entered for index 5. C – Update all the customer's accounts.Note: The customer's CIF number is required in Index 1 to use this value. If the CIF number has a custodial account linked to it, all subordinate accounts linked to the custodial master (CAM- ) record will be updated, in addition to all the customer's accounts.",24105.htm
+UCC,5,DORMANCY DATE,,,Optional,6,N,"Enter the date to put in ND-DORM-DT (16), S-DORM-DT (16), or ER-DORM-DT (54) if it is a date other than today's date.",24105.htm
+UCC,6,CONTACT / INFORMATION,,,Required,32,AN,"Enter the initials of the person who contacted the client and how contact was made (for example, GWB phone call 555-555-1212). This information prints on the SVD027 – Savings Account Changes, NDD077 – NDA Account Changes, and MSD012 – External Relationship Changes reports.",24105.htm

@@ -1,0 +1,79 @@
+<div style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+  Output: <code>{{ output_dir }}</code>
+</div>
+<div style="display:flex; gap:24px; align-items:flex-start;">
+
+  <!-- Dataset Files -->
+  <div style="flex:1; min-width:0;">
+    <div style="font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase;
+                letter-spacing:0.4px; margin-bottom:6px;">Dataset Files</div>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th style="text-align:right;">Records</th>
+          <th style="text-align:right;">Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in datasets %}
+        <tr>
+          <td><code style="font-size:12px;">{{ d.filename }}</code></td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ d.count }}</td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ "{:,}".format(d.size) }} B</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Counts + Audit Files -->
+  <div style="flex:1; min-width:0;">
+    <div style="font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase;
+                letter-spacing:0.4px; margin-bottom:6px;">In-Memory Counts</div>
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <div class="stat-card" style="flex:1; padding:8px 12px;">
+        <div class="stat-value" style="font-size:20px;">{{ counts.member_count }}</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div class="stat-card" style="flex:1; padding:8px 12px;">
+        <div class="stat-value" style="font-size:20px;">{{ counts.share_count }}</div>
+        <div class="stat-label">Accounts</div>
+      </div>
+      <div class="stat-card" style="flex:1; padding:8px 12px;">
+        <div class="stat-value" style="font-size:20px;">{{ counts.loan_count }}</div>
+        <div class="stat-label">Loans</div>
+      </div>
+      <div class="stat-card" style="flex:1; padding:8px 12px;">
+        <div class="stat-value" style="font-size:20px;">{{ counts.transaction_count }}</div>
+        <div class="stat-label">Transactions</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase;
+                letter-spacing:0.4px; margin-bottom:6px;">Audit Trail Files</div>
+    {% if audit_files %}
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th style="text-align:right;">Size</th>
+          <th style="text-align:right;">Blocks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in audit_files %}
+        <tr>
+          <td><code style="font-size:12px;">{{ a.filename }}</code></td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ "{:,}".format(a.size) }} B</td>
+          <td style="text-align:right; font-variant-numeric:tabular-nums;">{{ a.size // 5400 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--text-muted); font-size:12px; padding:8px 0;">No audit files yet.</p>
+    {% endif %}
+  </div>
+
+</div>

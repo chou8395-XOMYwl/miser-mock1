@@ -1,0 +1,364 @@
+{% extends "layout.html" %}
+{% block title %}Member {{ "%06d"|format(member.member_nbr) }}{% endblock %}
+{% block content %}
+
+<div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+  <a href="/members" class="btn btn-secondary" style="padding:5px 10px;">← Members</a>
+  <h1 style="margin:0;">
+    {{ member.last_name }}, {{ member.first_name }}
+    {% if member.middle_name %} {{ member.middle_name }}{% endif %}
+    <span style="font-size:14px; font-weight:400; color:var(--text-muted); margin-left:8px;">
+      #{{ "%06d"|format(member.member_nbr) }}
+    </span>
+  </h1>
+  <span class="badge status-{{ member.status.value }}" style="margin-left:4px;">{{ member.status.value }}</span>
+</div>
+
+<!-- Member info -->
+<div class="detail-grid">
+  <div class="info-card">
+    <h3>Personal</h3>
+    <div class="info-row"><span class="label">Tax ID</span><span class="value">{{ member.tax_id_nbr or "—" }}</span></div>
+    <div class="info-row"><span class="label">Date of Birth</span><span class="value">{{ member.birth_date or "—" }}</span></div>
+    <div class="info-row"><span class="label">Email</span><span class="value">{{ member.email or "—" }}</span></div>
+    <div class="info-row"><span class="label">Home Phone</span><span class="value">{{ member.phone_home or "—" }}</span></div>
+    <div class="info-row"><span class="label">Business Phone</span><span class="value">{{ member.bus_phone or "—" }}</span></div>
+  </div>
+  <div class="info-card">
+    <h3>Account</h3>
+    <div class="info-row"><span class="label">Customer Type</span><span class="value">{{ member.cust_type }}</span></div>
+    <div class="info-row"><span class="label">Open Date</span><span class="value">{{ member.dt_opened }}</span></div>
+    <div class="info-row"><span class="label">Address</span>
+      <span class="value" style="text-align:right;">
+        {{ member.addr_line_1 or "—" }}
+        {% if member.addr_line_2 %}<br>{{ member.addr_line_2 }}{% endif %}
+        {% if member.city %}<br>{{ member.city }}{% if member.state %}, {{ member.state }}{% endif %} {{ member.zip }}{% endif %}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Shares ─────────────────────────────────────────────────────────────── -->
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+  <h2 style="margin:0;">Savings Accounts</h2>
+  <div class="dropdown" id="add-share-dropdown">
+    <button type="button" class="btn btn-primary" style="padding:5px 12px;"
+            onclick="event.stopPropagation(); document.getElementById('add-share-dropdown').classList.toggle('open')">
+      + Add Account
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;">
+        <polyline points="2,4 6,8 10,4"/>
+      </svg>
+    </button>
+    <div class="dropdown-menu">
+      <a class="dropdown-item" href="#" onclick="
+          event.preventDefault();
+          document.getElementById('add-share-dropdown').classList.remove('open');
+          document.getElementById('add-share-modal').style.display='flex'">
+        Manual Entry
+      </a>
+      <form method="post" action="/members/{{ member.member_nbr }}/shares/auto" style="margin:0;">
+        <button type="submit" class="dropdown-item">Auto Populate</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if shares %}
+<table style="margin-bottom:24px;">
+  <thead>
+    <tr><th>Acct #</th><th>Type</th><th>Status</th><th>Balance</th><th>Avail Bal</th><th>Rate</th><th>Opened</th></tr>
+  </thead>
+  <tbody>
+    {% for s in shares %}
+    <tr>
+      <td>{{ "%04d"|format(s.acct_nbr) }}</td>
+      <td>{{ s.share_type.value }}</td>
+      <td><span class="badge status-{{ s.status.value }}">{{ s.status.value }}</span></td>
+      <td class="amount">${{ "%.2f"|format(s.balance / 100) }}</td>
+      <td class="amount">${{ "%.2f"|format(s.avail_balance / 100) }}</td>
+      <td>{{ "%.2f"|format(s.dividend_rate / 100) }}%</td>
+      <td>{{ s.opening_dt }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state" style="margin-bottom:24px;">No accounts.</p>
+{% endif %}
+
+<!-- ── Loans ──────────────────────────────────────────────────────────────── -->
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+  <h2 style="margin:0;">Loans</h2>
+  <div class="dropdown" id="add-loan-dropdown">
+    <button type="button" class="btn btn-primary" style="padding:5px 12px;"
+            onclick="event.stopPropagation(); document.getElementById('add-loan-dropdown').classList.toggle('open')">
+      + Add Loan
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;">
+        <polyline points="2,4 6,8 10,4"/>
+      </svg>
+    </button>
+    <div class="dropdown-menu">
+      <a class="dropdown-item" href="#" onclick="
+          event.preventDefault();
+          document.getElementById('add-loan-dropdown').classList.remove('open');
+          document.getElementById('add-loan-modal').style.display='flex'">
+        Manual Entry
+      </a>
+      <form method="post" action="/members/{{ member.member_nbr }}/loans/auto" style="margin:0;">
+        <button type="submit" class="dropdown-item">Auto Populate</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if loans %}
+<table style="margin-bottom:24px;">
+  <thead>
+    <tr><th>Acct #</th><th>Type</th><th>Status</th><th>Original</th><th>Balance</th><th>Rate</th><th>Payment</th><th>Next Due</th></tr>
+  </thead>
+  <tbody>
+    {% for l in loans %}
+    <tr>
+      <td>{{ "%04d"|format(l.acct_nbr) }}</td>
+      <td>{{ l.loan_type.value }}</td>
+      <td><span class="badge status-{{ l.status.value }}">{{ l.status.value }}</span></td>
+      <td class="amount">${{ "%.2f"|format(l.orig_amt / 100) }}</td>
+      <td class="amount">${{ "%.2f"|format(l.cur_bal / 100) }}</td>
+      <td>{{ "%.2f"|format(l.interest_rate / 100) }}%</td>
+      <td class="amount">${{ "%.2f"|format(l.pmt_amt / 100) }}</td>
+      <td>{{ l.next_due_dt or "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state" style="margin-bottom:24px;">No loans.</p>
+{% endif %}
+
+<!-- ── Post Transaction ───────────────────────────────────────────────────── -->
+{% set active_shares = shares | selectattr("status.value", "eq", "A") | list %}
+{% set active_loans  = loans  | selectattr("status.value", "eq", "A") | list %}
+{% if active_shares or active_loans %}
+<div style="margin-bottom:24px;">
+  <h2 style="margin-bottom:10px;">Post Transaction</h2>
+  <div class="form-card" style="max-width:700px;">
+    <form method="post" action="/members/{{ member.member_nbr }}/transactions">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Account</label>
+          <select name="account_key" required>
+            {% for s in active_shares %}
+            <option value="S:{{ s.acct_nbr }}">
+              S-{{ "%04d"|format(s.acct_nbr) }} — {{ s.share_type.value }} (${{ "%.2f"|format(s.balance/100) }})
+            </option>
+            {% endfor %}
+            {% for l in active_loans %}
+            <option value="L:{{ l.acct_nbr }}">
+              L-{{ "%04d"|format(l.acct_nbr) }} — {{ l.loan_type.value }} (${{ "%.2f"|format(l.cur_bal/100) }} bal)
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Transaction Code</label>
+          <select name="trn_code" required>
+            <option value="DP">DP — Deposit</option>
+            <option value="WD">WD — Withdrawal</option>
+            <option value="TR">TR — Transfer</option>
+            <option value="LP">LP — Loan Payment</option>
+            <option value="ID">ID — Interest/Dividend</option>
+            <option value="FE">FE — Fee</option>
+            <option value="AJ">AJ — Adjustment</option>
+            <option value="NG">NG — NSF Charge</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount ($)</label>
+          <input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input name="trn_dt" type="date">
+        </div>
+        <div class="form-group">
+          <label>Teller ID</label>
+          <input name="tel_nbr" value="SYS" maxlength="6">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Description</label>
+        <input name="desc" maxlength="30" placeholder="Optional">
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="btn btn-primary">Post Transaction</button>
+        <button type="submit" form="txn-auto-form" class="btn btn-secondary">Auto Populate</button>
+      </div>
+    </form>
+    <form id="txn-auto-form" method="post"
+          action="/members/{{ member.member_nbr }}/transactions/auto" style="display:none;"></form>
+  </div>
+</div>
+{% endif %}
+
+<!-- ── Transaction History ────────────────────────────────────────────────── -->
+<h2 style="margin-bottom:10px;">Transaction History</h2>
+{% if transactions %}
+<table>
+  <thead>
+    <tr><th>Seq</th><th>Date</th><th>Account</th><th>Code</th><th>Amount</th><th>Balance After</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    {% for t in transactions %}
+    <tr>
+      <td style="font-variant-numeric:tabular-nums;">{{ t.trans_seq }}</td>
+      <td>{{ t.trn_dt }}</td>
+      <td>{{ t.account_type.value }}:{{ "%04d"|format(t.acct_nbr) }}</td>
+      <td><span class="badge">{{ t.trn_code.value }}</span></td>
+      <td class="amount">${{ "%.2f"|format(t.amt / 100) }}</td>
+      <td class="amount">${{ "%.2f"|format(t.bal_after / 100) }}</td>
+      <td>{{ t.desc or "" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No transactions yet.</p>
+{% endif %}
+
+<!-- ── Add Account Modal ──────────────────────────────────────────────────── -->
+<div id="add-share-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4);
+     z-index:100; align-items:center; justify-content:center;">
+  <div class="form-card" style="width:420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="margin:0;">Open Account</h2>
+      <button type="button" class="btn btn-secondary" style="padding:4px 10px;"
+              onclick="document.getElementById('add-share-modal').style.display='none'">✕</button>
+    </div>
+    <form method="post" action="/members/{{ member.member_nbr }}/shares">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type</label>
+          <select name="share_type">
+            <option value="S">S — Savings</option>
+            <option value="D">D — Draft (Checking)</option>
+            <option value="C">C — Certificate</option>
+            <option value="M">M — Money Market</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Open Date</label>
+          <input name="opening_dt" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Initial Deposit ($)</label>
+          <input name="initial_deposit" type="number" min="0" step="0.01" value="0.00">
+        </div>
+        <div class="form-group">
+          <label>Dividend Rate (bps)</label>
+          <input name="dividend_rate" type="number" min="0" value="0" placeholder="e.g. 50 = 0.50%">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Min Balance ($)</label>
+          <input name="minimum_balance" type="number" min="0" step="0.01" value="0.00">
+        </div>
+        <div class="form-group">
+          <label>Maturity Date</label>
+          <input name="maturity_date" type="date">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+        <button type="button" class="btn btn-secondary"
+                onclick="document.getElementById('add-share-modal').style.display='none'">Cancel</button>
+        <button type="submit" class="btn btn-primary">Open Account</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Add Loan Modal ─────────────────────────────────────────────────────── -->
+<div id="add-loan-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4);
+     z-index:100; align-items:center; justify-content:center;">
+  <div class="form-card" style="width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="margin:0;">Originate Loan</h2>
+      <button type="button" class="btn btn-secondary" style="padding:4px 10px;"
+              onclick="document.getElementById('add-loan-modal').style.display='none'">✕</button>
+    </div>
+    <form method="post" action="/members/{{ member.member_nbr }}/loans">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Loan Type</label>
+          <select name="loan_type">
+            <option value="CO">CO — Consumer</option>
+            <option value="AU">AU — Auto</option>
+            <option value="MT">MT — Mortgage</option>
+            <option value="PL">PL — Personal</option>
+            <option value="VS">VS — Visa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Payment Freq</label>
+          <select name="pmt_freq">
+            <option value="M">Monthly</option>
+            <option value="B">Biweekly</option>
+            <option value="W">Weekly</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Original Amount ($)</label>
+          <input name="orig_amt" type="number" min="0.01" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Interest Rate (bps)</label>
+          <input name="interest_rate" type="number" min="0" value="0" placeholder="e.g. 699 = 6.99%">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Payment Amount ($)</label>
+          <input name="pmt_amt" type="number" min="0" step="0.01" value="0.00">
+        </div>
+        <div class="form-group">
+          <label>Open Date</label>
+          <input name="opening_dt" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Maturity Date</label>
+          <input name="maturity_date" type="date">
+        </div>
+        <div class="form-group">
+          <label>Next Due Date</label>
+          <input name="next_due_dt" type="date">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+        <button type="button" class="btn btn-secondary"
+                onclick="document.getElementById('add-loan-modal').style.display='none'">Cancel</button>
+        <button type="submit" class="btn btn-primary">Originate Loan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('click', function() {
+    ['add-share-dropdown','add-loan-dropdown'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+  });
+</script>
+
+{% endblock %}

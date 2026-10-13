@@ -1,0 +1,129 @@
+{
+  "format": "dmsii-record-layout",
+  "version": 1,
+  "dataset": "CFM",
+  "source": "mock: core/app/dmsii/record.py",
+  "record_size": 516,
+  "record_type_field": null,
+  "structure_number": null,
+  "text_encoding": "cp037",
+  "fields": [
+    {
+      "name": "member_nbr",
+      "type": "NUMBER",
+      "offset": 28,
+      "size": 7,
+      "signed": true
+    },
+    {
+      "name": "last_name",
+      "type": "ALPHA",
+      "offset": 36,
+      "size": 50
+    },
+    {
+      "name": "first_name",
+      "type": "ALPHA",
+      "offset": 86,
+      "size": 30
+    },
+    {
+      "name": "middle_name",
+      "type": "ALPHA",
+      "offset": 116,
+      "size": 30
+    },
+    {
+      "name": "tax_id_nbr",
+      "type": "NUMBER",
+      "offset": 146,
+      "size": 10,
+      "signed": true,
+      "interpret": "text:digits"
+    },
+    {
+      "name": "tax_id_type",
+      "type": "ALPHA",
+      "offset": 156,
+      "size": 2
+    },
+    {
+      "name": "birth_date",
+      "type": "BINARY",
+      "offset": 158,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "addr_line_1",
+      "type": "ALPHA",
+      "offset": 166,
+      "size": 60
+    },
+    {
+      "name": "addr_line_2",
+      "type": "ALPHA",
+      "offset": 226,
+      "size": 60
+    },
+    {
+      "name": "city",
+      "type": "ALPHA",
+      "offset": 286,
+      "size": 40
+    },
+    {
+      "name": "state",
+      "type": "ALPHA",
+      "offset": 326,
+      "size": 4
+    },
+    {
+      "name": "zip",
+      "type": "ALPHA",
+      "offset": 330,
+      "size": 20
+    },
+    {
+      "name": "phone_home",
+      "type": "NUMBER",
+      "offset": 350,
+      "size": 11,
+      "signed": true,
+      "interpret": "text:digits"
+    },
+    {
+      "name": "bus_phone",
+      "type": "NUMBER",
+      "offset": 362,
+      "size": 11,
+      "signed": true,
+      "interpret": "text:digits"
+    },
+    {
+      "name": "email",
+      "type": "ALPHA",
+      "offset": 374,
+      "size": 100
+    },
+    {
+      "name": "dt_opened",
+      "type": "BINARY",
+      "offset": 474,
+      "size": 8,
+      "interpret": "date:YYYYMMDD"
+    },
+    {
+      "name": "status",
+      "type": "ALPHA",
+      "offset": 482,
+      "size": 2
+    },
+    {
+      "name": "cust_type",
+      "type": "ALPHA",
+      "offset": 484,
+      "size": 4
+    }
+  ]
+}
